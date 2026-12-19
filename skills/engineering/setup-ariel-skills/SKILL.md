@@ -3,7 +3,7 @@ name: setup-ariel-skills
 description: "Prepare this repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Safe to re-run to update."
 disable-model-invocation: true
 metadata:
-  version: "0.7.2"
+  version: "0.8.0"
 ---
 
 # Setup Ariel's skills
@@ -82,7 +82,7 @@ A summary of what will change is not a draft: the user confirms the actual text.
 
 If the markers exist, replace only what lies between them and update the version. Otherwise, before appending, look for **equivalent sections**: unmarked sections covering the same topic as a block section (a language policy, a pointer to standards, verification commands, a testing pointer), typically left by a manual setup or an earlier tool. For each, propose **adopting** it: its repo-specific facts (extra checks, runtime caveats, language exceptions) move into the corresponding block section, and the unmarked section is removed, so each topic is stated once. Show the result as a diff in step 3. Append the block at the end of the file only after equivalent sections are adopted or the user chose to keep them. Never edit content outside the markers. If text outside the block contradicts it (for example, a different documentation language), point that out to the user instead of changing it.
 
-**Standards.** Copy [templates/CODING_STANDARDS.md](./templates/CODING_STANDARDS.md) to the root and the templates from [templates/standards/](./templates/standards/) into `docs/standards/` for accepted recommendations, replacing `<version>` in each stamp with this skill's version. Without the `architecture` recommendation, drop the Clean Architecture row from `CODING_STANDARDS.md`, and from `software-design-philosophy.md` the "Fit with Clean Architecture" section and the precedence-table row that links it; without `web-ui`, drop the UI design guidance section. Row order in an index or table is not a change: keep existing rows where they are and add new ones at the end. For a file that already exists, compare it with the template, ignoring its **Adoption in this repo** section (and, for `CODING_STANDARDS.md`, its **Rules** section, which `retro` and the user own):
+**Standards.** Copy [templates/CODING_STANDARDS.md](./templates/CODING_STANDARDS.md) to the root and the templates from [templates/standards/](./templates/standards/) into `docs/standards/` for accepted recommendations, replacing `<version>` in each stamp with this skill's version. Without `modules`, drop the Modules row from `CODING_STANDARDS.md`. Without the `architecture` recommendation, drop the Clean Architecture row from `CODING_STANDARDS.md`, and from `software-design-philosophy.md` the "Fit with Clean Architecture" section and the precedence-table row that links it; without `web-ui`, drop the UI design guidance section. Row order in an index or table is not a change: keep existing rows where they are and add new ones at the end. For a file that already exists, compare it with the template, ignoring its **Adoption in this repo** section (and, for `CODING_STANDARDS.md`, its **Rules** section, which `retro` and the user own):
 
 - Identical: leave it.
 - Different: show the diff and let the user choose per file between taking the template (keeping the Adoption section) and keeping the local file. Local edits are never discarded without that choice.

@@ -1,0 +1,66 @@
+// Enforces docs/standards/modules.md. Merge into the repo's biome.jsonc, keeping its other rules.
+{
+  "linter": {
+    "rules": {
+      "complexity": {
+        "noExcessiveLinesPerFunction": {
+          "level": "error",
+          "options": { "maxLines": 60, "skipBlankLines": true }
+        },
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": { "maxAllowedComplexity": 15 }
+        },
+        "useMaxParams": { "level": "error", "options": { "max": 4 } }
+      },
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["**/lib/**", "!./lib/**"],
+                "message": "Import the module's index.ts. lib/ is private to its module."
+              }
+            ]
+          }
+        }
+      },
+      "suspicious": { "noImportCycles": "error" }
+    }
+  },
+  "overrides": [
+    {
+      // One override per layer. It replaces the rule above, so repeat the lib/ pattern in each.
+      "includes": ["client/ui/**", "!**/tests/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/lib/**", "!./lib/**"],
+                    "message": "Import the module's index.ts. lib/ is private to its module."
+                  },
+                  {
+                    "group": ["**/shared/**", "**/server/**", "**/api/**", "**/features/**"],
+                    "message": "client/ui knows nothing about the product: pass it in as props."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // A describe block is one long function.
+      "includes": ["**/tests/**"],
+      "linter": {
+        "rules": { "complexity": { "noExcessiveLinesPerFunction": "off" } }
+      }
+    }
+  ]
+}

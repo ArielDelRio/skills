@@ -23,6 +23,13 @@ Always on.
 - **Skills**: `architecture-patterns` from `wshobson/agents`.
 - **Standards**: `clean-architecture.md`.
 
+## modules
+
+- **Detect**: a TypeScript or JavaScript application with its own source folders. Fit is strong when the repo is new, or when files import each other's internals freely; weak for a single-purpose script or a library with one entry, and where a framework dictates the folders (keep those, and apply it to the code they call).
+- **Standards**: `modules.md`, with the layer table adapted to the repo's real folders.
+- **Toolchain offer**: lint that enforces it. With Biome (or Ultracite on Biome), merge [templates/biome-modules.jsonc](./templates/biome-modules.jsonc), with one override per layer. With ESLint, the same limits and patterns through `no-restricted-imports`, `max-lines-per-function`, `complexity` and `max-params`. Try one forbidden import per layer before calling it done. When existing code fails, enable the rules the repo already passes, and list the rest as follow-up work.
+- **Moving existing code** is outside this skill: offer it as follow-up work, moving files first with no behavior change and splitting them after.
+
 ## testing
 
 - **Detect**: always recommended. Fit is strong wherever the repo has, or should have, a test runner.

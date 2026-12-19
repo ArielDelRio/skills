@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0
+
+- New `modules` recommendation and standard: each module is a folder with an `index.ts` as its interface and a private `lib/`, grouped in layers (server, API client, reusable UI, features), with limits on function length, complexity and parameters.
+- Toolchain offer that enforces it: a Biome fragment (`templates/biome-modules.jsonc`) or the equivalent ESLint rules.
+
 ## 0.7.2
 
 - Workflow readiness: "Improve" is ready only with pre-commit hooks or CI; a linter alone is partial.
