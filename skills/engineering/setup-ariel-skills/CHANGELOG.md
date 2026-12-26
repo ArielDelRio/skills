@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1
+
+- Move the `aligned-with` stamps of the testing, software design philosophy and clean architecture templates to the latest upstream commits. The upstream changes (a `tdd` anti-pattern, a corrected outbox example, nothing in the design skill's folder) needed no edits to the standards.
+
 ## 0.8.0
 
 - New `modules` recommendation and standard: each module is a folder with an `index.ts` as its interface and a private `lib/`, grouped in layers (server, API client, reusable UI, features), with limits on function length, complexity and parameters.

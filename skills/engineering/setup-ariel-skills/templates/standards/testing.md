@@ -1,5 +1,5 @@
 <!-- setup-ariel-skills v<version> -->
-<!-- aligned-with: mattpocock/skills skills/engineering/tdd 3f599139104dfceabc7754eeb91319802f85e042 -->
+<!-- aligned-with: mattpocock/skills skills/engineering/tdd 5bcbabacf49c8158152a05ce361e0b5b846dd888 -->
 # Testing
 
 ## Scope and authority
