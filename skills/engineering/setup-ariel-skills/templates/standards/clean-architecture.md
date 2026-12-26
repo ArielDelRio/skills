@@ -1,5 +1,5 @@
 <!-- setup-ariel-skills v<version> -->
-<!-- aligned-with: wshobson/agents plugins/backend-development/skills/architecture-patterns be57c0b2e3c05c528ca6132b87410b385718775f -->
+<!-- aligned-with: wshobson/agents plugins/backend-development/skills/architecture-patterns 0f73766f80b0b5eb6aa9faaa2fdf90df85a6793f -->
 # Clean Architecture
 
 ## Scope and adoption
