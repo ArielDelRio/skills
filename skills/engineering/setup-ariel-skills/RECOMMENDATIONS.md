@@ -14,7 +14,7 @@ Always on.
 
 - **Detect**: any repo.
 - **Skills**: `writing-for-agents` from `mattpocock/skills` (used by `curate-agents-md`); `software-design-philosophy` from `wondelai/skills`.
-- **Standards**: `README.md`, `software-design-philosophy.md`.
+- **Standards**: `README.md`, `software-design-philosophy.md`, `documentation.md`.
 - **Block sections**: Language, Engineering standards, Verification.
 
 ## architecture
