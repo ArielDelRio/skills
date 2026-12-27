@@ -2,7 +2,7 @@
 
 ## 0.9.0
 
-- New `documentation` standard in `core`: the README as the project's interface (what it does, install, quickstart, interface map, guides, update), the four Diátaxis kinds and where each lives, a fixed reference format per entry type (function, config, hook, endpoint, CLI, environment variable, error code), writing rules for developers and agents, and a section for published packages (`docs/` shipped in the tarball).
+- New `documentation` standard in `core`: the README as the project's interface (what it does as a sentence and a capabilities table, install, quickstart, interface map, guides, update), the four Diátaxis kinds and where each lives, a fixed reference format per entry type (function, config, hook, endpoint, CLI, environment variable, error code), writing rules for developers and agents, and a section for published packages (`docs/` shipped in the tarball).
 
 ## 0.8.1
 

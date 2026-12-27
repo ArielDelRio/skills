@@ -11,7 +11,7 @@ The reader is a developer or an agent who wants to use the project, not change i
 
 A README is to a project what `index.ts` is to a module: the short surface that says what the project does and how to use it, while the detail lives behind it. The README alone gets the reader to a working result, and points to the one page they need next. In order, it holds:
 
-1. **What it does**: one paragraph, for whom and why.
+1. **What it does**: one sentence on what it is and for whom, then a table of capabilities with one row per concept (for example **Providers**, **Database**) and the supported values separated by ` · `, not prose. Name each value once.
 2. **Install**: the command to install or run it, the runtime, and any peers with their ranges.
 3. **Quickstart**: the shortest path from nothing to a working result. Numbered, copyable steps with complete code and one path, no options. It ends with something the reader can see working.
 4. **Interface**: every public entry point (export, command, endpoint, environment variable) on one line, linked to its reference.
