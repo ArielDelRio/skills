@@ -50,7 +50,7 @@ Copy names and types from the code. When the code carries TSDoc, the reference a
 
 ## Writing for developers and agents
 
-- **Each page stands alone.** An agent may read only that file. State prerequisites as links ("Needs [Password Reset](../reference/server.md#passwordreset) configured"), never "as above".
+- **Each page stands alone.** An agent may read only that file. State prerequisites as links (`Needs [Password Reset](../reference/server.md#passwordreset) configured`), never "as above".
 - **Headings are search terms**: the export name or the task, not "Overview" or "More".
 - **Examples are complete**: imports included, real values, runnable as pasted. Use the same names across all docs (`auth`, `authClient`).
 - **Each fact once.** Link to where it lives instead of repeating it; repeated facts drift apart.
