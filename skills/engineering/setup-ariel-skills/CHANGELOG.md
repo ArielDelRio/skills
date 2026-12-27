@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+
+- New `documentation` standard in `core`: the README as the project's interface (what it does as a sentence and a capabilities table, install, quickstart, interface map, guides, update), the four Diátaxis kinds and where each lives, a fixed reference format per entry type (function, config, hook, endpoint, CLI, environment variable, error code), writing rules for developers and agents, and a section for published packages (`docs/` shipped in the tarball).
+
 ## 0.8.1
 
 - Move the `aligned-with` stamps of the testing, software design philosophy and clean architecture templates to the latest upstream commits. The upstream changes (a `tdd` anti-pattern, a corrected outbox example, nothing in the design skill's folder) needed no edits to the standards.
