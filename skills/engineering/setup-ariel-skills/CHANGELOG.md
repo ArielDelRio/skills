@@ -4,6 +4,7 @@
 
 - `modules` standard: exports are checked, not only promised. Verification adds an unused-exports check over `index.ts` and `lib/`, with files loaded outside the import graph declared in its config.
 - New toolchain offer under `modules`: `knip`, run by the lint script.
+- `software-design-philosophy` standard: the review signals add three of the book's red flags: overexposure, pass-through methods, and comments that repeat the code.
 
 ## 0.9.0
 

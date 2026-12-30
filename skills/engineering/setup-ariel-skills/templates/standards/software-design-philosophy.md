@@ -78,7 +78,7 @@ Review affected modules against these questions. Report concrete failures and th
 | Are errors deliberate? | Check recovery, conflicts, retries, and uncertain outcomes against the contract. |
 | Is behavior verified through the interface? | Test meaningful outcomes and invariants, including failures; use integration tests for adapter guarantees. |
 
-Information leakage, temporal decomposition, unnecessary special cases, vague names, and hard-to-explain interfaces are signals to revisit a design. They are reasons for investigation, not automatic bans on a language feature.
+Information leakage, temporal decomposition, unnecessary special cases, vague names, hard-to-explain interfaces, overexposure (an interface that makes every caller learn options few of them use), pass-through methods (a method that only forwards to another with a similar signature), and comments that repeat the code are signals to revisit a design. They are reasons for investigation, not automatic bans on a language feature.
 
 ## Supporting skills and sources
 
