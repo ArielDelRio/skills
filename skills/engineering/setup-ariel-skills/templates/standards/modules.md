@@ -57,5 +57,6 @@ Past 4 parameters, pass an object. When the same fields travel together through 
 ## Verification
 
 - Lint rejects imports of another module's `lib/`, imports against the layer table, and functions over the limits. A suppression states why the rule is wrong there.
+- An unused-exports check rejects any export, from `index.ts` or from a file in `lib/`, that nothing imports, and any file nothing reaches. Tests count as importers. When something outside the import graph loads a file (a CLI, a code generator), declare it in the checker's config instead of keeping an export for it.
 - Every module folder has an `index.ts` whose header explains it without naming its implementation.
 - Tests keep passing when files inside `lib/` are renamed or merged.
