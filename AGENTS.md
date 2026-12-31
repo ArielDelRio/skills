@@ -1,6 +1,6 @@
 # Ariel's skills
 
-Agent skills installed with [skills.sh](https://skills.sh) (`npx skills add ArielDelRio/skills`) into Claude Code and Codex.
+Agent skills for Claude Code and Codex, installed with [skills.sh](https://skills.sh) as `README.md` shows.
 
 ## Layout
 
@@ -27,7 +27,7 @@ Skills that write files into other repositories carry `metadata.version` in thei
 
 ## Standards and their skills
 
-Each standard template in `setup-ariel-skills/templates/standards/` carries an `aligned-with` stamp (upstream repo, skill path, commit) and a precedence table listing where it overrides its supporting skill. Run `skills/engineering/setup-ariel-skills/scripts/check-drift.sh` before releasing a new setup version; for each drifted standard, review the upstream diff, update the standard and its table, then move the stamp to the reviewed commit.
+Each standard template in `skills/engineering/setup-ariel-skills/templates/standards/` derived from an upstream skill carries an `aligned-with` stamp (upstream repo, skill path, commit) and a precedence table listing where it overrides its supporting skill. Run `skills/engineering/setup-ariel-skills/scripts/check-drift.sh` before releasing a new setup version; for each drifted standard, review the upstream diff, update the standard and its table, then move the stamp to the reviewed commit.
 
 ## Writing
 
@@ -35,7 +35,7 @@ Write all prose, comments, and commit messages in English. Call the Skill tool w
 
 ## Validation
 
-After creating or editing a `SKILL.md`, run `python scripts/validate-skills.py` (needs `pip install skills-ref==0.1.1`); CI runs it on every pull request. It validates against the Agent Skills spec and accepts the Claude Code frontmatter fields listed in its `CLAUDE_CODE_FIELDS`. When a skill needs a Claude Code field missing from that set, add it there with the docs as the source.
+After creating or editing a `SKILL.md`, run `python3 scripts/validate-skills.py` (needs `pip install skills-ref==0.1.1`); CI runs it on every pull request. It validates against the Agent Skills spec and accepts the Claude Code frontmatter fields listed in its `CLAUDE_CODE_FIELDS`. When a skill needs a Claude Code field missing from that set, add it there with the docs as the source.
 
 ## Local development
 
