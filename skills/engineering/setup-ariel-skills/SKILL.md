@@ -3,7 +3,7 @@ name: setup-ariel-skills
 description: "Prepare this repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Safe to re-run to update."
 disable-model-invocation: true
 metadata:
-  version: "0.10.0"
+  version: "0.10.1"
 ---
 
 # Setup Ariel's skills
@@ -23,7 +23,7 @@ The setup version is `metadata.version` above. It is stamped into every file thi
 
 ### 0. Curate the agent files
 
-Call the Skill tool with `curate-agents-md` and let it finish, including the user's approval of its changes, before step 1. Its questions are asked and answered on their own, never folded into this skill's sections. Every later step writes into the `AGENTS.md` it leaves behind, with `CLAUDE.md` only importing it.
+Call the Skill tool with `curate-agents-md` and let it finish, including the user's approval of its changes, before step 1. Its questions are asked and answered on their own, never folded into this skill's sections. Every later step writes into the `AGENTS.md` it leaves behind, with no `CLAUDE.md` shadowing it.
 
 ### 1. Explore
 

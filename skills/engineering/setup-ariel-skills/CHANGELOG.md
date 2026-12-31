@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1
+
+- Step 0: `curate-agents-md` now deletes `CLAUDE.md` instead of reducing it to `@AGENTS.md`, since Claude Code reads `AGENTS.md` natively and a `CLAUDE.md` shadows it.
+
 ## 0.10.0
 
 - `modules` standard: exports are checked, not only promised. Verification adds an unused-exports check over `index.ts` and `lib/`, with files loaded outside the import graph declared in its config.
