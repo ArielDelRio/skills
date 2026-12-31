@@ -9,3 +9,4 @@ Skills for daily code work.
 ## Model-invoked
 
 - **[curate-agents-md](./curate-agents-md/SKILL.md)**: Consolidate `CLAUDE.md` into `AGENTS.md` as the one source of truth and audit it for duplication, stale references, and pointers without conditions.
+- **[setup-pwa](./setup-pwa/SKILL.md)**: Make a web app installable as a standalone PWA on Android, iOS, and desktop, with its own icon, name, and colors. Runs on its own when an app won't install or opens with browser UI.
