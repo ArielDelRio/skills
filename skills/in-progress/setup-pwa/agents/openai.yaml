@@ -1,0 +1,3 @@
+interface:
+  display_name: "Setup PWA"
+  short_description: "Make a web app installable as a standalone PWA"
