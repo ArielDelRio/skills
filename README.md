@@ -34,6 +34,7 @@ User-invoked:
 Model-invoked:
 
 - **[curate-agents-md](./skills/engineering/curate-agents-md/SKILL.md)**: Make `AGENTS.md` the single source of agent instructions and audit it. Also runs on its own when you ask to review or clean up `AGENTS.md`.
+- **[setup-pwa](./skills/engineering/setup-pwa/SKILL.md)**: Make a web app installable as a standalone PWA on Android, iOS, and desktop, with its own icon, name, and colors. Runs on its own when an app won't install or opens with browser UI.
 
 ## Develop
 
