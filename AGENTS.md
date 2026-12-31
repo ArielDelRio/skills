@@ -33,6 +33,10 @@ Each standard template in `setup-ariel-skills/templates/standards/` carries an `
 
 Write all prose, comments, and commit messages in English. Call the Skill tool with `writing-for-agents` before creating or editing a `SKILL.md` or this file.
 
+## Validation
+
+After creating or editing a `SKILL.md`, run `python scripts/validate-skills.py` (needs `pip install skills-ref==0.1.1`); CI runs it on every pull request. It validates against the Agent Skills spec and accepts the Claude Code frontmatter fields listed in its `CLAUDE_CODE_FIELDS`. When a skill needs a Claude Code field missing from that set, add it there with the docs as the source.
+
 ## Local development
 
 `scripts/link-skills.sh` symlinks every skill outside `deprecated/` into `~/.claude/skills` and `~/.agents/skills`, so edits in this checkout apply immediately. Re-run it after adding, removing, or renaming a skill.
