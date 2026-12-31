@@ -36,7 +36,6 @@ Serve `manifest.webmanifest` from the app root with `Content-Type: application/m
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#ffffff",
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
@@ -47,7 +46,8 @@ Serve `manifest.webmanifest` from the app root with `Content-Type: application/m
 
 - `id` is the app's identity: once users install, changing it creates a separate app. Always set it.
 - Chromium requires `name` or `short_name`, a 192 and a 512 icon, `start_url`, and a standalone-type `display`. `short_name` shows under the home-screen icon, so keep it to about 12 characters.
-- Take colors from the design tokens. `background_color` paints the launch splash; `theme_color` tints the system bar.
+- Take `background_color` from the design tokens; it paints the launch splash.
+- Leave `theme_color` out of the manifest. On Android, Chrome paints an installed app's gesture bar with it, and a manifest has no dark variant, so one fixed color shows a wrong-colored strip in the other theme. Without it, Android themes the bar from the phone's setting. The `theme-color` meta tags below still color the status bar, and Chrome's install criteria do not require `theme_color`.
 
 ### Icons
 
@@ -72,6 +72,8 @@ Keep the existing favicon; it is a separate asset.
 
 If the app has a dark theme, add a second `theme-color` with `media="(prefers-color-scheme: dark)"`.
 
+The page cannot draw under Android's gesture bar in an installed app, so a taller layout or `100lvh` will not color it.
+
 ### Native feel
 
 - `viewport-fit=cover` draws under the notch and home indicator. Pad every fixed or edge-anchored bar with `env(safe-area-inset-*)`, for example `padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px))`.
@@ -93,7 +95,7 @@ Done when every check below passes. Report each result, and name any check you c
    - Android Chrome: menu > Install app.
    - iOS Safari: Share > Add to Home Screen.
 
-   On each, confirm the icon, the name, the launch without browser UI, the status bar color, clear safe areas, working navigation back, and that sign-in survives a relaunch.
+   On each, confirm the icon, the name, the launch without browser UI, the status and gesture bar colors in light and dark, clear safe areas, working navigation back, and that sign-in survives a relaunch.
 
 ## Out of scope
 
