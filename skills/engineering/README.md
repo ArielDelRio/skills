@@ -8,4 +8,4 @@ Skills for daily code work.
 
 ## Model-invoked
 
-- **[curate-agents-md](./curate-agents-md/SKILL.md)**: Consolidate `AGENTS.md` / `CLAUDE.md` into one source of truth and audit it for duplication, stale references, and pointers without conditions.
+- **[curate-agents-md](./curate-agents-md/SKILL.md)**: Consolidate `CLAUDE.md` into `AGENTS.md` as the one source of truth and audit it for duplication, stale references, and pointers without conditions.

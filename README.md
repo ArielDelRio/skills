@@ -14,7 +14,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 
 In the repo, run `/setup-ariel-skills` (Claude Code) or `$setup-ariel-skills` (Codex). It:
 
-1. Runs `curate-agents-md`, so `AGENTS.md` is the single instruction file and `CLAUDE.md` only imports it.
+1. Runs `curate-agents-md`, so `AGENTS.md` is the single instruction file and no `CLAUDE.md` shadows it.
 2. Detects the stack and proposes **recommendations** per stack (`core`, `architecture`, `modules`, `testing`, `typescript`, `web-ui`, `react`, `workers`, `vitest`, `playwright`, `mutation`, `property-based`), each one optional.
 3. Shows a draft of everything it will write and waits for your confirmation.
 4. Writes a managed block into `AGENTS.md`, writes `CODING_STANDARDS.md` with the applicable standards in `docs/standards/`, and installs the recommended skills at project level, recorded in `skills-lock.json`.
