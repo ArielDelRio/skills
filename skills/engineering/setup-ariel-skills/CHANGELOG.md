@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.2
+
+- Move the `aligned-with` stamp of the software design philosophy template to wondelai/skills `36ce075`. The upstream changes touch nothing in the skill's folder, so the standard needs no edits.
+
 ## 0.10.1
 
 - Step 0: `curate-agents-md` now deletes `CLAUDE.md` instead of reducing it to `@AGENTS.md`, since Claude Code reads `AGENTS.md` natively and a `CLAUDE.md` shadows it.
