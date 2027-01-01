@@ -1,5 +1,5 @@
 <!-- setup-ariel-skills v<version> -->
-<!-- aligned-with: wondelai/skills software-design-philosophy 64fcbb8b2976893cfd8f43e84813145311f0769e -->
+<!-- aligned-with: wondelai/skills software-design-philosophy 36ce075918eaf104dcce248e13b3ded39b3badba -->
 # Software design philosophy
 
 ## Scope and authority
