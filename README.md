@@ -1,14 +1,24 @@
-# Ariel's skills
+<h1 align="center">
+  <img src="docs/images/banner.png" alt="Ariel's skills" width="640">
+</h1>
 
 My agent skills for Claude Code and Codex, plus a setup skill that prepares any repo with my engineering standards and the third-party skills that fit its stack.
 
 ## Install
 
+All skills:
+
 ```bash
 npx skills@latest add ArielDelRio/skills -a claude-code codex
 ```
 
-Add `-g` to install for your user instead of the current project. Update later with `npx skills@latest update`.
+One skill:
+
+```bash
+npx skills@latest add ArielDelRio/skills -a claude-code codex -s setup-pwa
+```
+
+Add `-g` to install for your user instead of the current project. List the skills with `--list`. Update later with `npx skills@latest update`.
 
 ## Set up a repo
 
@@ -29,12 +39,19 @@ Re-running it is safe: it only changes its own managed block, shows diffs for ed
 
 User-invoked:
 
-- **[setup-ariel-skills](./skills/engineering/setup-ariel-skills/SKILL.md)**: Prepare a repo with my standards, agent instructions, and stack-specific skills.
+- **[setup-ariel-skills](./skills/engineering/setup-ariel-skills/SKILL.md)**: Prepare this repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Safe to re-run to update.
 
 Model-invoked:
 
-- **[curate-agents-md](./skills/engineering/curate-agents-md/SKILL.md)**: Make `AGENTS.md` the single source of agent instructions and audit it. Also runs on its own when you ask to review or clean up `AGENTS.md`.
-- **[setup-pwa](./skills/engineering/setup-pwa/SKILL.md)**: Make a web app installable as a standalone PWA on Android, iOS, and desktop, with its own icon, name, and colors. Runs on its own when an app won't install or opens with browser UI.
+- **[curate-agents-md](./skills/engineering/curate-agents-md/SKILL.md)**: Consolidate and audit a repo's agent instruction files so `AGENTS.md` is the single source and no `CLAUDE.md` shadows it.
+- **[setup-pwa](./skills/engineering/setup-pwa/SKILL.md)**: Make a web app installable as a standalone PWA on Android, iOS, and desktop, with its own icon, name, and colors.
+
+## Structure
+
+- `skills/engineering/`: each skill folder holds a `SKILL.md` and `agents/openai.yaml` (Codex UI metadata)
+- `scripts/link-skills.sh`: symlink skills into your agent directories for local development
+- `scripts/validate-skills.py`: validate every `SKILL.md` against the Agent Skills spec (runs in CI)
+- `docs/research/`: background research behind the standards
 
 ## Develop
 
@@ -43,7 +60,12 @@ git clone https://github.com/ArielDelRio/skills && cd skills
 scripts/link-skills.sh
 ```
 
-Links every skill into `~/.claude/skills` and `~/.agents/skills`, so edits here apply immediately.
+Links every skill into `~/.claude/skills` and `~/.agents/skills`, so edits here apply immediately. Validate after editing a `SKILL.md`:
+
+```bash
+pip install skills-ref==0.1.1
+python3 scripts/validate-skills.py
+```
 
 ## License
 
