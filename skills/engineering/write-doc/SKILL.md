@@ -29,12 +29,12 @@ Three modes:
 A profile's **use** is its "When it applies" field. First match wins:
 
 1. **What the owner names.** A named style with no profile: follow an example of that style in the repo if there is one; if not, use `general` with the nearest kind, say so, and offer to create the profile ([Suggest a profile](#suggest-a-profile)).
-2. **The destination in the request** (a README, a post, a card), in this project or another. Match it against the project's profiles by use, then the built-ins. For a destination in another project, take the first that exists: the writing guide or profile that destination's own tools provide; that project's `docs/agents/write-doc.md`, read only; `general`, saying no profile was found.
+2. **The destination in the request** (a README, a post, a card), in this project or another. Match it against the project's profiles by use, then the built-in `readme` for a README; `general` is never a match here, only step 5. For a destination in another project, take the first that exists: the writing guide or profile that destination's own tools provide; that project's `docs/agents/write-doc.md`, read only; `general`, saying no profile was found.
 3. **The project configuration**: the profile whose use matches the document, else the default. "Default profile: none" goes on to step 4.
 4. **The project itself**: repo name and remote, `AGENTS.md`, the docs already there, the tools the task uses. A tool merely being connected is not evidence.
 5. `general`.
 
-If a step leaves two profiles that would give clearly different documents, ask which one, with your recommendation. Say in one line which profile you used and why, so the owner can correct it. The profile's fields override the defaults in this file.
+If a step leaves two profiles that would give clearly different documents, ask which one, with your recommendation. Say in one line which profile you used and why, so the owner can correct it. The profile's fields override the defaults in this file, and documents of the same type already in the repo set the shape within it (parts, frontmatter, where it goes).
 
 ### Suggest a profile
 
