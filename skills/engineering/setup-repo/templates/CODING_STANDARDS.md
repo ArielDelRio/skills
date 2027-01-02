@@ -1,4 +1,4 @@
-<!-- setup-ariel-skills v<version> -->
+<!-- setup-repo v<version> -->
 # Engineering standards
 
 This file indexes this repository's coding standards; the standards themselves live in `docs/standards/`. `code-review` reads it as a standards source, and `retro` adds judgement-call rules to it.

@@ -41,7 +41,7 @@ done
 find "$HOME/.claude/plugins" "$HOME/.codex" -path '*setup-matt-pocock-skills/SKILL.md' 2>/dev/null | head -1
 ```
 
-Follow that file's steps and its own confirmations (issue tracker, triage labels, domain docs), with one override: its **pick the file to edit** rule is replaced by "write the `## Agent skills` block into the root `AGENTS.md`". After `curate-agents-md`, `AGENTS.md` is the only instruction file, and the block must stay there. Its seed templates sit beside its `SKILL.md`.
+Follow that file's steps and its own confirmations (issue tracker, triage labels, domain docs), with one override: its **pick the file to edit** rule is replaced by "write the `## Agent skills` block into the root `AGENTS.md`". After step 0, `AGENTS.md` is the only instruction file, and the block must stay there. Its seed templates sit beside its `SKILL.md`.
 
 Skip this when `docs/agents/issue-tracker.md` already exists and the user does not want to change the tracker.
 

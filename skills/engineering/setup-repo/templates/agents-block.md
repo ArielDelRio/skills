@@ -3,7 +3,7 @@
 Assemble the block from the sections below that accepted recommendations list, in this order. Text in `<angle brackets>` is filled from exploration; remove any bullet that has nothing real to point at. Keep the block short: it is loaded on every turn, so it names where things are and leaves the detail in the linked files.
 
 ```markdown
-<!-- setup-ariel-skills:start v<version> -->
+<!-- setup-repo:start v<version> -->
 ## Language
 
 Write repository documentation, code comments, commit messages, and PR titles and descriptions in English. Preserve existing API identifiers and the intended language of user-facing content.
@@ -21,7 +21,7 @@ Before reporting a task done, run the checks that apply to the change:
 ## Testing
 
 See [docs/testing.md](docs/testing.md) for test setup, scope, commands, and what local runs cannot verify.
-<!-- setup-ariel-skills:end -->
+<!-- setup-repo:end -->
 ```
 
 Section rules:

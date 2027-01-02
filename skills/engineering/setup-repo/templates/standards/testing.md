@@ -1,4 +1,4 @@
-<!-- setup-ariel-skills v<version> -->
+<!-- setup-repo v<version> -->
 <!-- aligned-with: mattpocock/skills skills/engineering/tdd 5bcbabacf49c8158152a05ce361e0b5b846dd888 -->
 # Testing
 

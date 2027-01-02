@@ -1,39 +1,51 @@
 ---
-name: setup-ariel-skills
+name: setup-repo
 description: "Prepare this repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Safe to re-run to update."
 disable-model-invocation: true
 metadata:
-  version: "0.10.2"
+  version: "0.11.0"
 ---
 
-# Setup Ariel's skills
+# Setup repo
 
 Prepare the current repository so any agent (Claude Code, Codex) works in it with my conventions:
 
-- **Agent instructions**: `AGENTS.md` as the single instruction file (curated first), with a managed block holding language rules, standards discovery, and verification commands.
+- **Agent instructions**: `AGENTS.md` as the single instruction file (consolidated and audited first), with a managed block holding language rules, standards discovery, and verification commands.
 - **Standards**: `CODING_STANDARDS.md` at the root indexing `docs/standards/`, with the design and architecture conventions that apply.
 - **Skills**: project-level third-party skills chosen from **recommendations** that match the detected stack, installed with `npx skills` and recorded in `skills-lock.json`.
 - **Workflow**: Matt Pocock's development loop (grill, implement, code-review, pr, retro), with his setup run here and each step checked for readiness.
 
 This is a prompt-driven skill. Explore, present what you found, confirm with the user, then write. Every write is a **merge** into what exists: local edits survive, conflicts are shown to the user, and a second run on an unchanged repo writes nothing.
 
-The setup version is `metadata.version` above. It is stamped into every file this skill writes, so a later run can tell what an earlier one installed.
+The setup version is `metadata.version` above. It is stamped into every file this skill manages, so a later run can tell what an earlier one installed. Before 0.11.0 this skill was named `setup-ariel-skills`, and its markers and stamps carry that name.
 
 ## Process
 
-### 0. Curate the agent files
+### 0. Consolidate the agent files
 
-Call the Skill tool with `curate-agents-md` and let it finish, including the user's approval of its changes, before step 1. Its questions are asked and answered on their own, never folded into this skill's sections. Every later step writes into the `AGENTS.md` it leaves behind, with no `CLAUDE.md` shadowing it.
+Make `AGENTS.md` the one instruction file: every later step writes into it. Claude Code and Codex both read `AGENTS.md`, but Claude Code **shadows** it: a `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` in the working directory or above makes it read only the `CLAUDE.md` files, and a subdirectory's `CLAUDE.md` hides that subdirectory's `AGENTS.md` ([docs](https://code.claude.com/docs/en/memory#agents-md)).
+
+1. Find every instruction file, outside installed skill folders:
+
+   ```bash
+   find . \( -name AGENTS.md -o -name CLAUDE.md -o -name CLAUDE.local.md \) -not -path '*/node_modules/*' -not -path './.git/*' -not -path '*/.agents/skills/*' -not -path '*/.claude/skills/*'
+   ```
+
+2. For each `CLAUDE.md`, move its instructions into the sibling `AGENTS.md` (created if missing), then delete it. Where the two say different things on the same topic, quote both and ask the user which wins. Instructions only Claude Code can follow stay, under a note naming the harness. **Managed blocks** move as one unit, character for character: this skill's block (`setup-repo` or legacy `setup-ariel-skills` markers) and the `## Agent skills` block of Matt's setup.
+3. Leave a `CLAUDE.local.md` as it is, and report that it shadows `AGENTS.md` for its owner, with two fixes: move its content to `~/.claude/CLAUDE.md`, or set `/config` → "Project instructions" to `claude-md-and-agents-md`.
+4. Call the Skill tool with `writing-for-agents`, then audit each `AGENTS.md` with the rules in [AUDIT.md](./AUDIT.md), checking every path and command against the repo.
+
+Show the consolidation, the findings (broken paths and contradictions first), the proposed `AGENTS.md` as a diff, and its line count before and after. Write only what the user approves, and finish before step 1: these questions stand on their own, apart from the sections of step 2. The completion criterion: no `CLAUDE.md` remains, every instruction it held is in `AGENTS.md` or dropped by the user, and every rule of `AUDIT.md` was checked against every line.
 
 ### 1. Explore
 
 Read whatever exists; assume nothing:
 
 - Manifests and config: `package.json` (dependencies, scripts, `packageManager`, `engines`), lockfiles, `tsconfig.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `wrangler.toml` / `wrangler.json` / `wrangler.jsonc`, `biome.json`, ESLint / Prettier / Oxlint configs, `vitest.config.*`, `playwright.config.*`.
-- `AGENTS.md`: is there already a `setup-ariel-skills` managed block? Which version?
+- `AGENTS.md`: is there already a managed block (`setup-repo`, or the legacy `setup-ariel-skills`)? Which version?
 - `CODING_STANDARDS.md`, `docs/standards/`, and `docs/testing.md`: present? stamped by this skill? edited since? A `docs/standards/README.md` index is the layout of versions before 0.3.0.
 - `skills-lock.json`, `.agents/skills/`, `.claude/skills/`: what is already installed at project level, and from which source.
-- Your available skills: which recommended skills already reach the agent from a user-level install or a plugin (for example, Matt's skills installed globally).
+- User-level skills: which recommended skills already reach the agent from `~/.claude/skills`, `~/.agents/skills`, or a plugin (for example, Matt's skills installed globally). Skills installed in another project, such as the one the session started in, don't count.
 - Languages: which language `README.md`, `docs/`, and code comments are written in. Where any differ from the Language section of `templates/agents-block.md` (or an existing language policy), the draft in step 3 proposes each as an exception for the user to accept or reject.
 - `.gitignore`: does it ignore `.agents/`, `.claude/`, or `skills-lock.json`?
 - Source layout: is there business behavior behind platform integrations (HTTP, database, queues, UI), or is this a library, CLI, or script collection?
@@ -43,7 +55,7 @@ Then match the repo against every recommendation in [RECOMMENDATIONS.md](./RECOM
 
 ### 2. Present findings and ask
 
-Summarise the stack and what this skill already installed (if anything). Then take the sections in order: ask one section, wait for its answer, then the next. Batching sections into one prompt hides the later ones behind the first answer. Lead each with the recommended answer so the user can accept it in a word. Skip a section when exploration already settled it.
+Summarise the stack and what this skill already installed (if anything). When the installed version is older than this one, summarise the entries of [CHANGELOG.md](./CHANGELOG.md) since that version that affect this repo. Then take the sections in order: ask one section, wait for its answer, then the next. Batching sections into one prompt hides the later ones behind the first answer. Lead each with the recommended answer so the user can accept it in a word. Skip a section when exploration already settled it.
 
 **Section A: Recommendations.** List the recommended ones (`core`, `architecture`, and every detected one) with their skills and standards, then ambiguous ones with the question that settles them. The user accepts, adds, or drops any of them, `core` included.
 
@@ -60,7 +72,7 @@ Summarise the stack and what this skill already installed (if anything). Then ta
 Write the **draft** as its own message, before any confirmation question. The question then asks only whether to apply the draft above; it never stands in for it. The draft contains:
 
 - Equivalent sections found in `AGENTS.md`, and the proposed adoption of each.
-- The managed block for `AGENTS.md`, built from [templates/agents-block.md](./templates/agents-block.md) with the sections of accepted recommendations, as a diff against the current block.
+- The managed block for `AGENTS.md`, built from [templates/agents-block.md](./templates/agents-block.md) with the sections of accepted recommendations, as a diff against the current block, with each local edit of the current block and the proposal to keep or drop it.
 - Every file to be created, in full, including its **Adoption in this repo** section.
 - Every existing file to be changed, as a diff.
 - The exact `npx skills add` commands.
@@ -75,19 +87,21 @@ A summary of what will change is not a draft: the user confirms the actual text.
 **Agent file.** Write into the root `AGENTS.md`. The managed block is delimited by:
 
 ```markdown
-<!-- setup-ariel-skills:start v<version> -->
+<!-- setup-repo:start v<version> -->
 ...
-<!-- setup-ariel-skills:end -->
+<!-- setup-repo:end -->
 ```
 
-If the markers exist, replace only what lies between them and update the version. Otherwise, before appending, look for **equivalent sections**: unmarked sections covering the same topic as a block section (a language policy, a pointer to standards, verification commands, a testing pointer), typically left by a manual setup or an earlier tool. For each, propose **adopting** it: its repo-specific facts (extra checks, runtime caveats, language exceptions) move into the corresponding block section, and the unmarked section is removed, so each topic is stated once. Show the result as a diff in step 3. Append the block at the end of the file only after equivalent sections are adopted or the user chose to keep them. Never edit content outside the markers. If text outside the block contradicts it (for example, a different documentation language), point that out to the user instead of changing it.
+Build the new block from the template. If the markers exist (or the legacy `setup-ariel-skills` ones, which become `setup-repo`), compare the new block with the current one: every line of the current block the new one lacks is a **local edit** (an extra check, a caveat, reworded guidance). Show each in the draft and let the user keep or drop it; recommend keeping repo-specific facts. Then replace what lies between the markers with the result and update the version.
 
-**Standards.** Copy [templates/CODING_STANDARDS.md](./templates/CODING_STANDARDS.md) to the root and the templates from [templates/standards/](./templates/standards/) into `docs/standards/` for accepted recommendations, replacing `<version>` in each stamp with this skill's version. Without `modules`, drop the Modules row from `CODING_STANDARDS.md`. Without the `architecture` recommendation, drop the Clean Architecture row from `CODING_STANDARDS.md`, and from `software-design-philosophy.md` the "Fit with Clean Architecture" section and the precedence-table row that links it; without `web-ui`, drop the UI design guidance section. Row order in an index or table is not a change: keep existing rows where they are and add new ones at the end. For a file that already exists, compare it with the template, ignoring its **Adoption in this repo** section (and, for `CODING_STANDARDS.md`, its **Rules** section, which `retro` and the user own):
+With or without markers, look outside them for **equivalent sections**: unmarked sections covering the same topic as a block section (a language policy, a pointer to standards, verification commands, a testing pointer), typically left by a manual setup or an earlier tool. For each, propose **adopting** it: its repo-specific facts (extra checks, runtime caveats, language exceptions) move into the corresponding block section, and the unmarked section is removed, so each topic is stated once. Show the result as a diff in step 3. Without markers, append the block at the end of the file only after equivalent sections are adopted or the user chose to keep them. When there is no `AGENTS.md`, create it with the block. Never edit content outside the markers. If text outside the block contradicts it (for example, a different documentation language), point that out to the user instead of changing it.
+
+**Standards.** Copy [templates/CODING_STANDARDS.md](./templates/CODING_STANDARDS.md) to the root and the templates from [templates/standards/](./templates/standards/) into `docs/standards/` for accepted recommendations, replacing `<version>` in each stamp with this skill's version. Without `modules`, drop the Modules row from `CODING_STANDARDS.md`. Without the `architecture` recommendation, drop the Clean Architecture row from `CODING_STANDARDS.md`, and from `software-design-philosophy.md` the "Fit with Clean Architecture" section and the precedence-table row that links it; without `web-ui`, drop the UI design guidance section from `CODING_STANDARDS.md`. Row order in an index or table is not a change: keep existing rows where they are and add new ones at the end. For a file that already exists, compare its content with the template, ignoring the parts each repo fills in: the **Adoption in this repo** section, the **Rules** section of `CODING_STANDARDS.md` (which `retro` and the user own), and the **Layers** table of `modules.md`. Formatting is not content: table padding, line wrapping, and other changes the repo's formatter makes are not differences.
 
 - Identical: leave it.
 - Different: show the diff and let the user choose per file between taking the template (keeping the Adoption section) and keeping the local file. Local edits are never discarded without that choice.
 
-Keep each `aligned-with` stamp exactly as the template has it: it records which upstream revision of the supporting skill the standard was checked against.
+Set the version stamp of every file this skill manages to this version, including files left as they are, so a repo's stamps always name one version; a legacy `setup-ariel-skills` stamp becomes `setup-repo`. Take each `aligned-with` stamp from the template: it records which upstream revision of the supporting skill the standard was checked against, and only the drift review in step 5 moves it further.
 
 After copying, add an **Adoption in this repo** section to each standard: two to four sentences on where current code stands against it (for example, a module that mixes business rules with SQL, or journeys without end-to-end tests), with real paths. Keep `CODING_STANDARDS.md` listing only the standards actually present. If a `docs/standards/README.md` index exists, propose merging it into `CODING_STANDARDS.md` and removing it, so standards have one index.
 
@@ -112,7 +126,7 @@ This installs into `.agents/skills/<name>` (read by Codex), links it from `.clau
 The completion criterion: every check below passes, or its failure is reported to the user with the output.
 
 - Every relative link in the managed block and in `CODING_STANDARDS.md` resolves to an existing file.
-- Every skill of every accepted recommendation appears in `skills-lock.json` and as `.agents/skills/<name>/SKILL.md`, and `.claude/skills/<name>` resolves to it.
+- Every skill of every accepted recommendation appears in `skills-lock.json` and as `.agents/skills/<name>/SKILL.md`, and `.claude/skills/<name>` resolves to it, except skills the user chose to skip in Section B, which reach the agent from a user-level install or plugin.
 - The verification commands written into the managed block run. If they need dependencies that are not installed, ask before installing them with the repo's documented install command; installing changes the user's environment. Report failures; fixing pre-existing failures is outside this skill.
 - **Drift**: from the repo root, run `bash <this skill's folder>/scripts/check-drift.sh docs/standards/*.md`. For each drifted standard, read the upstream changes it lists, and report whether they contradict the standard, add guidance worth adopting, or are irrelevant. Propose edits to the repo's standard for the first two, and update its stamp to the latest commit once the user accepts or dismisses them. Tell the user when the drift also affects this skill's templates, which are maintained in `ArielDelRio/skills`.
 - Unless the user opted out of Matt's workflow, every readiness check in [MATT-WORKFLOW.md](./MATT-WORKFLOW.md) has been run.

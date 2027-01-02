@@ -13,8 +13,8 @@ A skill that already reaches the agent from a user-level install or plugin is sk
 Always on.
 
 - **Detect**: any repo.
-- **Skills**: `writing-for-agents` from `mattpocock/skills` (used by `curate-agents-md`); `software-design-philosophy` from `wondelai/skills`.
-- **Standards**: `README.md`, `software-design-philosophy.md`, `documentation.md`.
+- **Skills**: `writing-for-agents` from `mattpocock/skills` (used by the audit in step 0); `software-design-philosophy` from `wondelai/skills`.
+- **Standards**: `CODING_STANDARDS.md`, `software-design-philosophy.md`, `documentation.md`.
 - **Block sections**: Language, Engineering standards, Verification.
 
 ## architecture
@@ -49,7 +49,7 @@ Always on.
 
 - **Detect**: a UI framework dependency (`react`, `vue`, `svelte`, `solid-js`, `@angular/core`), or HTML entry points with app code.
 - **Skills**: `frontend-design` from `anthropics/skills`; `web-design-guidelines` from `vercel-labs/agent-skills`.
-- **Standards**: the UI design guidance section of `README.md`.
+- **Standards**: the UI design guidance section of `CODING_STANDARDS.md`.
 
 ## react
 
