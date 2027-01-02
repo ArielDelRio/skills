@@ -1,6 +1,6 @@
 # Profile mode
 
-Create or update a project's `docs/agents/write-doc.md`: the profiles its documents follow. Run in the project's repo, on `/write-doc profile` or when the owner accepts the offer from [Suggest a profile](SKILL.md#suggest-a-profile).
+Create or update a project's `docs/agents/write-doc.md`: the profiles its documents follow. Run in the project's repo, on `/write-doc profile`, a request for a writing profile, or when the owner accepts the offer from [Suggest a profile](SKILL.md#suggest-a-profile).
 
 ## Fields
 
@@ -24,6 +24,7 @@ A field can point to an existing standard or guide instead of restating it ("Par
 
 ```markdown
 # write-doc
+<!-- write-doc v1.0.0 -->
 
 - Default profile: blog-post
 - Other kinds: decisions use `decision-record`; READMEs use the built-in `readme`.
@@ -70,7 +71,7 @@ Done when every question is answered or the owner accepts the recommendations.
 
 ### 3. Draft
 
-Write the file in the repo's documentation language, in the format above: each profile with every field, the default, the kinds that use another profile, and the `AGENTS.md` pointer line. Where a standard or guide already covers a field, point to it. Drop any line that would lower the fixed core or the rubric's caps. When updating, show the change as a diff against the current file.
+Write the file in the repo's documentation language, in the format above, with `<!-- write-doc v<version> -->` (the skill's `metadata.version`) as its second line: each profile with every field, the default, the kinds that use another profile, and the `AGENTS.md` pointer line. Where a standard or guide already covers a field, point to it. Drop any line that would lower the fixed core or the rubric's caps. When updating, show the change as a diff against the current file.
 
 Show the draft to the owner. Done when the owner has the full draft or diff.
 

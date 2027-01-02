@@ -15,7 +15,7 @@ These are jobs, not mandatory headings: a short post can do the first three in i
 | Scope | Yes | What it covers, and what the reader might expect but won't find |
 | Body | Yes | One idea per section; headings that carry meaning, not labels |
 | Evidence | When there are claims | Example, data, code, screenshot, or test result beside the claim it supports |
-| Close | Optional | What to do or decide next; limits and open questions, only if they exist |
+| Close | When there is a next step, limit, or open question | What to do or decide next; limits and open questions, only if they exist |
 | Sources | When anything is cited | Numbered, each cited inline where it is used |
 
 A multi-page document adds a short summary at the top, a contents list, sections that can be read alone, appendices for detail that interrupts the argument, and a glossary only if terms need it.

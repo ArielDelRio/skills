@@ -1,6 +1,6 @@
 # Rubric
 
-Used by the evaluator in [SKILL.md](SKILL.md#evaluate). Give this whole file to the evaluator, with the document, its declared objective, its profile file (plus any project override), and [KINDS.md](KINDS.md).
+Used by the evaluator in [SKILL.md](SKILL.md#evaluate). Give this whole file to the evaluator, with the document, its declared objective, its profile (with any standard or profile its fields point to), and [KINDS.md](KINDS.md).
 
 ## Evaluator brief
 
@@ -12,7 +12,7 @@ You are a first-time reader grading a document. You have only the document, its 
 4. **Apply hard caps**, then add the points. The minimum total is 1.
 5. **Propose fixes** for every lost point.
 
-Score against the profile and only what this document needs. A criterion's requirement applies only when the profile and the document's content call for it: a personal opinion post with no external claims loses nothing for having no sources; a short post loses nothing for having no diagram; a short profile loses nothing for lacking parts its **Right parts** field leaves out. Where the profile turns gaps into open questions, a gap listed as an open question is not a defect.
+Score against the profile and only what this document needs. A criterion's requirement applies only when the profile and the document's content call for it: a personal opinion post with no external claims loses nothing for having no sources; a short post loses nothing for having no diagram; a document loses nothing for lacking parts its profile's **Right parts** field leaves out.
 
 ## Criteria
 
@@ -43,7 +43,7 @@ Full marks when every checkable claim is supported and opened sources say what t
 | Points | Anchor |
 | --- | --- |
 | 2 | Every external fact, number, quote, and claim about how a tool behaves has an inline citation to the exact page, and each checked source supports it; owner experience and inference are labelled as such; claims sit beside their evidence (example, data, code, test result); sources are shown the way the profile's **Sources** field says (by default a list with title, publisher or author, link, and access date). |
-| 1 | The central claims are supported, but one of: a peripheral claim has no source; a citation points to a home page instead of the exact page; inference reads as fact; the sources list lacks access dates or authors. |
+| 1 | The central claims are supported, but one of: a peripheral claim has no source; a citation points to a home page instead of the exact page; inference reads as fact; sources lack details the profile's **Sources** field asks for (by default access dates and authors). |
 | 0 | A central claim or any specific number has no source, or a checked source does not say what the document claims. |
 
 ### 4. Structure
@@ -63,7 +63,7 @@ Full marks when the document is scannable, has no walls of text, and each visual
 | Points | Anchor |
 | --- | --- |
 | 2 | Paragraphs hold one idea and run around four lines; content that is a comparison, process, sequence, or quantity uses the table, diagram, numbered list, or chart that fits it; every visual has a caption or alt text, uses text as well as color, and renders in the destination as the profile's **Visuals that render** describes. |
-| 1 | One or two paragraphs run well past six lines or mix ideas, or one passage of prose should be a table, list, diagram, or (where the profile's destination runs them) an interactive block, or one visual is decorative, lacks alt text, or won't render in the destination, or the document runs well past the profile's **Length** (more than about half again). |
+| 1 | One or two paragraphs run well past six lines or mix ideas, or one passage of prose clearly needs to be a table, list, diagram, or (where the profile's destination runs them) an interactive block, or one visual is decorative, lacks alt text, or won't render in the destination, or the document runs well past the profile's **Length** (more than about half again). |
 | 0 | The document is mostly long paragraphs (a **wall of text**), or several visuals fail to render or only decorate. |
 
 A document loses nothing for having no diagram, chart, or interactive block when no passage needs one.

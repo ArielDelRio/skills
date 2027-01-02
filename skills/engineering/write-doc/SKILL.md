@@ -1,6 +1,8 @@
 ---
 name: write-doc
 description: "Write or evaluate a post or document to one quality bar, with every claim traceable. Use when the user wants a post, README, or write-up drafted from an idea, notes, or a conversation, wants an existing document scored or reviewed, or wants a writing profile for a project."
+metadata:
+  version: "1.0.0"
 ---
 
 # Write doc
@@ -14,13 +16,13 @@ The skill has two layers:
 
 Document **kind** (how-to, decision, report...) is a separate axis, in [KINDS.md](KINDS.md); a profile can narrow which kinds fit.
 
-Write in the owner's language (the one they write to you in) unless the profile says otherwise. A repo's own documentation standard wins over this skill where they conflict.
+Write in the owner's language (the one they write to you in) unless the profile says otherwise. A repo's own documentation standard wins over this skill's profiles where they conflict; the fixed core still applies.
 
 Three modes:
 
 - **Create**: an idea, notes, or a conversation becomes a finished document. Follow [Create](#create).
 - **Evaluate**: an existing document (file, URL, pasted text, a post in another tool) gets a score, the reasons, and proposed fixes. Follow [Evaluate](#evaluate). Evaluating is read-only: apply fixes only when the owner asks.
-- **Profile** (`/write-doc profile`): create or update a project's profile file. Follow [PROFILE-MODE.md](PROFILE-MODE.md).
+- **Profile** (`/write-doc profile`, or a request for a project's writing profile): create or update a project's profile file. Follow [PROFILE-MODE.md](PROFILE-MODE.md).
 
 ## Choose the profile
 
@@ -45,7 +47,7 @@ A project keeps its own profiles in `docs/agents/write-doc.md`, pointed to from 
 When the destination belongs to a project other than the one you are in (a post for an app while working in another repo), take the first that exists:
 
 1. The writing guide or profile the destination's own tools provide; follow it for blocks, saving, and checking.
-2. That project's `docs/agents/write-doc.md`, if its checkout is readable.
+2. That project's `docs/agents/write-doc.md`, if its checkout is readable. Read it only; that repo stays unchanged.
 3. `general`, saying that no profile for the destination was found.
 
 ### Suggest a profile
@@ -70,11 +72,11 @@ Done when the profile is stated and every brief item has a value or is marked as
 
 ### 2. Close gaps
 
-A **gap** is something only the owner can answer that would change the document: a missing decision, an ambiguous statement, a contradiction, an unsupported claim about their own work. Ask one short numbered round, each question with your recommended answer, so the owner can reply "ok" or correct one line. Ask another round only when the answers open new gaps and the profile allows it. With no gaps, ask nothing.
+A **gap** is something only the owner can answer that would change the document: a missing decision, an ambiguous statement, a contradiction, an unsupported claim about their own work. Ask one short numbered round, each question with your recommended answer, so the owner can reply "ok" or correct one line. Ask another round only when the answers open new gaps. With no gaps, ask nothing.
 
 If the owner is not available or says to go ahead, take your recommended answers as **assumptions** and list them when handing over.
 
-Done when every gap is answered, recorded as an assumption, or (where the profile says so) turned into an open question in the document.
+Done when every gap is answered or recorded as an assumption.
 
 ### 3. Research and record sources
 
@@ -94,7 +96,7 @@ Done when every external fact, number, quote, and claim about how a third-party 
 
 Write the outline first: title, the opening sentence that carries the conclusion, one line per part, and the visual each part uses. Then write the document with the profile's parts, length, and rendering rules, and the [Visuals](#visuals) rules.
 
-Done when every part of the outline is written and every citation resolves to an entry in the sources list.
+Done when every part of the outline is written and every citation resolves, in the form the profile's **Sources** field gives.
 
 ### 5. Evaluate and fix
 
@@ -104,7 +106,7 @@ Done when the score is 10, or two fix passes are spent and each remaining lost p
 
 ### 6. Deliver
 
-Follow what the owner said about delivery, in the request, standing instructions, project configuration, or the project's own conventions (for example drafts kept as files in the repo): review a preview first, or build/publish directly. If they said nothing, do not ask: create it in the profile's reversible form and give the link or path. A preview never publishes; publishing publicly always needs the owner's explicit word.
+Follow what the owner said about delivery, in the request, standing instructions, or project configuration: review a preview first, or build/publish directly. If they said nothing, do not ask: create it in the profile's reversible form (where the project already keeps drafts, put it there) and give the link or path. A preview never publishes; publishing publicly always needs the owner's explicit word.
 
 Hand over, short: the link or path, the profile and why, the final score with what keeps it below 10, the assumptions made, anything left unchecked, and the profile offer from [Suggest a profile](#suggest-a-profile) when it applies.
 
@@ -144,7 +146,7 @@ When the profile says the destination runs interactive blocks (live code, embeds
 Score from 1 to 10 on five criteria, 0 to 2 points each, with the anchors, hard caps, and evaluator brief in [RUBRIC.md](RUBRIC.md).
 
 1. **Get the document, objective, and profile.** Read the whole document from its file, URL, paste, or the tool that holds it. Take the declared objective from the owner or, in Create mode, the brief; if none is given, infer it from the opening and say it was inferred. Choose the profile as in [Choose the profile](#choose-the-profile). Done when you hold the full text, an objective, and a profile.
-2. **Dispatch a fresh evaluator.** Start a subagent with only the document, the objective, the profile, [KINDS.md](KINDS.md), and [RUBRIC.md](RUBRIC.md), never the writing conversation, so the author does not grade itself. Without subagents, evaluate yourself with the same brief and say so in the output. Done when the evaluator returns the rubric's output.
+2. **Dispatch a fresh evaluator.** Start a subagent with only the document, the objective, the profile (with any standard or profile its fields point to), [KINDS.md](KINDS.md), and [RUBRIC.md](RUBRIC.md), never the writing conversation, so the author does not grade itself. Without subagents, evaluate yourself with the same brief and say so in the output. Done when the evaluator returns the rubric's output.
 3. **Check the result.** Every point lost or kept must rest on evidence quoted from the document; send back any criterion scored without a quote. Done when each criterion has a quote and a one-line reason.
 4. **Report** in the rubric's output format, naming the profile. In Evaluate mode, stop here unless the owner asks for the fixes.
 
