@@ -2,7 +2,7 @@
 name: write-doc
 description: "Write or evaluate a post or document to one quality bar, with every claim traceable. Use when the user wants a post, README, or write-up drafted from an idea, notes, or a conversation, wants an existing document scored or reviewed, or wants a writing profile for a project."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Write doc
@@ -26,7 +26,9 @@ Three modes:
 
 ## Choose the profile
 
-A profile's **use** is its "When it applies" field. First match wins:
+An **agent document** (an `AGENTS.md`, a `CLAUDE.md`, a skill, or a doc an agent reaches through a pointer in one of them) takes no profile: call the Skill tool with `writing-for-agents` (from `mattpocock/skills`) and follow it in place of this skill, in both Create and Evaluate. If it is not installed, tell the owner to install it and stop.
+
+For any other document, a profile's **use** is its "When it applies" field. First match wins:
 
 1. **What the owner names.** A named style with no profile: follow an example of that style in the repo if there is one; if not, use `general` with the nearest kind, say so, and offer to create the profile ([Suggest a profile](#suggest-a-profile)).
 2. **The destination in the request** (a README, a post, a card), in this project or another. Match it against the project's profiles by use, then the built-in `readme` for a README (`general` is a fallback, never a match). For a destination in another project, take the first that exists: the writing guide or profile that destination's own tools provide; that project's `docs/agents/write-doc.md`, read only; `readme` for a README; `general`, saying no profile for the destination was found.

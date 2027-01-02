@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Agent documents (`AGENTS.md`, `CLAUDE.md`, skills) route to `writing-for-agents` instead of a `write-doc` profile, in Create and Evaluate.
+
 ## 1.1.0
 
 - Profile files: the example drops the `Other kinds` line (profiles match by "When it applies"), allows `Default profile: none`, and the Sources field says what needs a citation. Profile mode updates unstamped, older, or differently shaped files without rewriting them.
