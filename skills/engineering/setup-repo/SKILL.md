@@ -10,7 +10,7 @@ metadata:
 
 Prepare the current repository so any agent (Claude Code, Codex) works in it with my conventions:
 
-- **Agent instructions**: `AGENTS.md` as the single instruction file (curated first), with a managed block holding language rules, standards discovery, and verification commands.
+- **Agent instructions**: `AGENTS.md` as the single instruction file (consolidated and audited first), with a managed block holding language rules, standards discovery, and verification commands.
 - **Standards**: `CODING_STANDARDS.md` at the root indexing `docs/standards/`, with the design and architecture conventions that apply.
 - **Skills**: project-level third-party skills chosen from **recommendations** that match the detected stack, installed with `npx skills` and recorded in `skills-lock.json`.
 - **Workflow**: Matt Pocock's development loop (grill, implement, code-review, pr, retro), with his setup run here and each step checked for readiness.
@@ -21,9 +21,21 @@ The setup version is `metadata.version` above. It is stamped into every file thi
 
 ## Process
 
-### 0. Curate the agent files
+### 0. Consolidate the agent files
 
-Call the Skill tool with `curate-agents-md` and let it finish, including the user's approval of its changes, before step 1. Its questions are asked and answered on their own, never folded into this skill's sections. Every later step writes into the `AGENTS.md` it leaves behind, with no `CLAUDE.md` shadowing it.
+Make `AGENTS.md` the one instruction file: every later step writes into it. Claude Code and Codex both read `AGENTS.md`, but Claude Code **shadows** it: a `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` in the working directory or above makes it read only the `CLAUDE.md` files, and a subdirectory's `CLAUDE.md` hides that subdirectory's `AGENTS.md` ([docs](https://code.claude.com/docs/en/memory#agents-md)).
+
+1. Find every instruction file, outside installed skill folders:
+
+   ```bash
+   find . \( -name AGENTS.md -o -name CLAUDE.md -o -name CLAUDE.local.md \) -not -path '*/node_modules/*' -not -path './.git/*' -not -path '*/.agents/skills/*' -not -path '*/.claude/skills/*'
+   ```
+
+2. For each `CLAUDE.md`, move its instructions into the sibling `AGENTS.md` (created if missing), then delete it. Where the two say different things on the same topic, quote both and ask the user which wins. Instructions only Claude Code can follow stay, under a note naming the harness. **Managed blocks** move as one unit, character for character: this skill's block (`setup-repo` or legacy `setup-ariel-skills` markers) and the `## Agent skills` block of Matt's setup.
+3. Leave a `CLAUDE.local.md` as it is, and report that it shadows `AGENTS.md` for its owner, with two fixes: move its content to `~/.claude/CLAUDE.md`, or set `/config` → "Project instructions" to `claude-md-and-agents-md`.
+4. Call the Skill tool with `writing-for-agents`, then audit each `AGENTS.md` with the rules in [AUDIT.md](./AUDIT.md), checking every path and command against the repo.
+
+Show the consolidation, the findings (broken paths and contradictions first), the proposed `AGENTS.md` as a diff, and its line count before and after. Write only what the user approves, and finish before step 1: these questions stand on their own, apart from the sections of step 2. The completion criterion: no `CLAUDE.md` remains, every instruction it held is in `AGENTS.md` or dropped by the user, and every rule of `AUDIT.md` was checked against every line.
 
 ### 1. Explore
 

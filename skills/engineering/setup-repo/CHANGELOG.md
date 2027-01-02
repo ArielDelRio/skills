@@ -3,6 +3,7 @@
 ## 0.11.0
 
 - Renamed from `setup-ariel-skills` to `setup-repo`, following the repo's verb-object naming. Markers and stamps now say `setup-repo`; a run on a repo with the legacy `setup-ariel-skills` markers or stamps rewrites them. Invoke it as `/setup-repo` (Claude Code) or `$setup-repo` (Codex).
+- Step 0 consolidates and audits the agent files itself, with the audit rules in `AUDIT.md`, and the `curate-agents-md` skill is removed: only this skill ran it, and it had to know this skill's managed blocks. The import-only `CLAUDE.md` exception for Claude Code before v2.1.281 is dropped.
 - Fixes from an end-to-end evaluation on three repos (a new one, an upgrade from 0.7.1, and local edits with a re-run):
   - Local edits inside the managed block are shown in the draft to keep or drop, instead of being replaced by the template.
   - Equivalent sections outside the block are adopted with or without markers, and a missing `AGENTS.md` is created.

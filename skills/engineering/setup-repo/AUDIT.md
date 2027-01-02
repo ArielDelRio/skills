@@ -2,7 +2,7 @@
 
 `AGENTS.md` is loaded on every turn. Each line must change the agent's behavior in this repo, and anything only some tasks need lives behind a pointer.
 
-Managed blocks (see `SKILL.md`) are audited only for broken paths and contradictions. Report any other finding inside them as a note for the owning skill rather than proposing an edit.
+Managed blocks (step 0 of `SKILL.md`) are audited only for broken paths and contradictions. Report any other finding inside them as a note on the template that writes them rather than proposing an edit.
 
 ## Correctness
 
@@ -14,7 +14,7 @@ Managed blocks (see `SKILL.md`) are audited only for broken paths and contradict
 
 - **Duplicated meaning**: the same instruction in two places (within the file, or copied from `README.md`, `CONTRIBUTING.md`, or `docs/`). Keep the authoritative copy and point at it.
 - **Cache of the environment**: restates what one lookup reveals: a directory tree, the full script list from `package.json`, dependency versions, linter or formatter rules. Remove it. Keep what no file confesses: unwritten conventions, the reason behind a choice, gotchas. A pointer to a file whose role its name or location does not reveal (an environment selector script, a framework integration entry point), together with when to read it, is navigation, not a cache.
-- **Unmarked managed content**: an unmarked section that covers the same topic as a managed block (or as what its owning setup skill writes). When that setup skill is running, leave the finding to it; otherwise report it, naming the owning skill, so the next setup run adopts the section instead of duplicating it.
+- **Unmarked managed content**: an unmarked section that covers the same topic as a managed block. Leave it to step 4, which adopts it into the block.
 - **Installed skill list**: names installed skills or plugins only to list them. Remove it; the harness already shows them.
 
 ## Pointers

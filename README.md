@@ -24,7 +24,7 @@ Add `-g` to install for your user instead of the current project. List the skill
 
 In the repo, run `/setup-repo` (Claude Code) or `$setup-repo` (Codex). It:
 
-1. Runs `curate-agents-md`, so `AGENTS.md` is the single instruction file and no `CLAUDE.md` shadows it.
+1. Consolidates `CLAUDE.md` into `AGENTS.md`, so it is the single instruction file, and audits it.
 2. Detects the stack and proposes **recommendations** per stack (`core`, `architecture`, `modules`, `testing`, `typescript`, `web-ui`, `react`, `workers`, `vitest`, `playwright`, `mutation`, `property-based`), each one optional.
 3. Shows a draft of everything it will write and waits for your confirmation.
 4. Writes a managed block into `AGENTS.md`, writes `CODING_STANDARDS.md` with the applicable standards in `docs/standards/`, and installs the recommended skills at project level, recorded in `skills-lock.json`.
@@ -43,7 +43,6 @@ User-invoked:
 
 Model-invoked:
 
-- **[curate-agents-md](./skills/engineering/curate-agents-md/SKILL.md)**: Consolidate and audit a repo's agent instruction files so `AGENTS.md` is the single source and no `CLAUDE.md` shadows it.
 - **[setup-pwa](./skills/engineering/setup-pwa/SKILL.md)**: Make a web app installable as a standalone PWA on Android, iOS, and desktop, with its own icon, name, and colors.
 - **[write-doc](./skills/engineering/write-doc/SKILL.md)**: Write or evaluate a post or document so it is scannable, complete, and every claim is traceable, with a 1-10 score and fixes. Projects keep their own writing profiles in `docs/agents/write-doc.md`.
 

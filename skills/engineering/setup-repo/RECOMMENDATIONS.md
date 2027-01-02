@@ -13,7 +13,7 @@ A skill that already reaches the agent from a user-level install or plugin is sk
 Always on.
 
 - **Detect**: any repo.
-- **Skills**: `writing-for-agents` from `mattpocock/skills` (used by `curate-agents-md`); `software-design-philosophy` from `wondelai/skills`.
+- **Skills**: `writing-for-agents` from `mattpocock/skills` (used by the audit in step 0); `software-design-philosophy` from `wondelai/skills`.
 - **Standards**: `CODING_STANDARDS.md`, `software-design-philosophy.md`, `documentation.md`.
 - **Block sections**: Language, Engineering standards, Verification.
 
