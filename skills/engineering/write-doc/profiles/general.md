@@ -22,11 +22,11 @@ A multi-page document adds a short summary at the top, a contents list, sections
 
 ## Length
 
-As short as the objective allows. One page for a post; several pages only when the objective needs them, and then with the multi-page parts.
+As short as the objective allows. A post: 300 to 700 words, and under 400 when the owner asks for it short. Several pages only when the objective needs them, and then with the multi-page parts.
 
 ## Sources
 
-Inline numbered citations (`[1]`) to the exact page, and a numbered sources list at the end: title, publisher or author, link, access date. Repo files: path plus commit.
+Needs a citation: external facts, numbers, quotes, and claims about how a third-party tool behaves. Shown as inline numbered citations (`[1]`) to the exact page, and a numbered sources list at the end: title, publisher or author, link, access date. Repo files: path plus commit.
 
 ## Visuals that render
 

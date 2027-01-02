@@ -1,18 +1,18 @@
 # Rubric
 
-Used by the evaluator in [SKILL.md](SKILL.md#evaluate). Give this whole file to the evaluator, with the document, its declared objective, its profile (with any standard or profile its fields point to), and [KINDS.md](KINDS.md).
+Used by the evaluator in [SKILL.md](SKILL.md#evaluate). Give this whole file to the evaluator, with the document, its declared objective, the owner's constraints, the destination, its profile (with any standard or profile its fields point to), and [KINDS.md](KINDS.md).
 
 ## Evaluator brief
 
-You are a first-time reader grading a document. You have only the document, its declared objective, its profile, the kinds reference, and this rubric. Read the document once as its intended reader, then score it.
+You are a first-time reader grading a document. You have only the document, its declared objective, the owner's constraints, the destination, its profile, the kinds reference, and this rubric. Read the document once as its intended reader, then score it. The owner's constraints (length, tone, format, audience) win over the profile's and the kind's parts.
 
-1. **Reader questions.** Write the 3 to 5 questions a real reader with this objective would have. Answer each using only the document, quoting the passage that answers it. An answer you cannot give is a **gap**; it counts against Clarity and completeness.
-2. **Check sources.** Open every cited source you can reach and confirm it says what the document claims. A source that won't open, or that you could not check, is **unchecked**: list it, and never count it as good. A claim you can check but that has no citation is unsupported.
-3. **Score** each criterion below at 0, 1, or 2 using its anchors. Quote the passage each score rests on. When a document sits between two anchors, give the lower score and name the defect.
+1. **Reader questions.** Write the 3 to 5 questions a real reader with this objective would have. Answer each using only the document, quoting the passage that answers it. An answer you cannot give is a **gap**; score it under Clarity and completeness by its impact on the reader. A question the document states openly as undecided is not a gap unless the objective needs its answer.
+2. **Check sources.** Open every cited source you can reach and confirm it says what the document claims. A source that won't open, or that you could not check, is **unchecked**: list it, and never count it as good. A claim that the profile's **Sources** field says needs a citation, and has none, is unsupported; ask for no more citations than that field does.
+3. **Score** each criterion below at 0, 1, or 2 using its anchors. Quote the passage each score rests on. Score each defect by its **impact** on the intended reader, never by how many there are. A **trivial** defect (a typo, a repeated sentence, a term the reader likely knows) goes in the fixes marked +0 and costs no points, however many. When a document sits between two anchors, give the lower score and name the defect.
 4. **Apply hard caps**, then add the points. The minimum total is 1.
 5. **Propose fixes** for every lost point.
 
-Score against the profile and only what this document needs. A criterion's requirement applies only when the profile and the document's content call for it: a personal opinion post with no external claims loses nothing for having no sources; a short post loses nothing for having no diagram; a document loses nothing for lacking parts its profile's **Right parts** field leaves out.
+Score against the owner's constraints, the profile, and only what this document needs. A criterion's requirement applies only when the profile and the document's content call for it: a personal opinion post with no external claims loses nothing for having no sources; a short post loses nothing for having no diagram; a document loses nothing for lacking parts its profile's **Right parts** field leaves out.
 
 ## Criteria
 
@@ -32,9 +32,9 @@ Full marks when no ambiguous statement, undefined term, contradiction, or unansw
 
 | Points | Anchor |
 | --- | --- |
-| 2 | Every reader question is answered by the document; terms the reader may not know are defined or linked on first use; no two statements contradict; no sentence can be read two ways that matter. |
-| 1 | One or two defects of those kinds, each local (one section, one term, one question), and the objective is still reachable. A placeholder left for the owner to fill (`YYYY-MM-DD`, `#channel`) counts as one such defect. |
-| 0 | Three or more such defects, or any one that blocks the objective (a missing step, an undecided decision the document should make, a contradiction in the main point). |
+| 2 | Nothing stops or misleads the reader: the reader questions are answered or openly stated as undecided, terms the reader may not know are defined or linked, no statements contradict, no sentence can be read two ways that matter. Trivial defects don't change this. |
+| 1 | A defect costs the reader effort (they must guess a term, reread to reconcile two statements, look elsewhere for an answer), yet the objective is reached. |
+| 0 | A defect blocks the objective (a missing step, an undecided decision the document must make) or misleads the reader on a main point. |
 
 ### 3. Evidence and sources
 
@@ -42,8 +42,8 @@ Full marks when every checkable claim is supported and opened sources say what t
 
 | Points | Anchor |
 | --- | --- |
-| 2 | Every external fact, number, quote, and claim about how a tool behaves has an inline citation to the exact page, and each checked source supports it; owner experience and inference are labelled as such; claims sit beside their evidence (example, data, code, test result); sources are shown the way the profile's **Sources** field says (by default a list with title, publisher or author, link, and access date). |
-| 1 | The central claims are supported, but one of: a peripheral claim has no source; a citation points to a home page instead of the exact page; inference reads as fact; sources lack details the profile's **Sources** field asks for (by default access dates and authors). |
+| 2 | Every claim the profile's **Sources** field says needs a citation (by default: external facts, numbers, quotes, and claims about how a third-party tool behaves) is cited to the exact page, and each checked source supports it; owner experience and inference are labelled as such; claims sit beside their evidence (example, data, code, test result); sources are shown the way the profile's **Sources** field says (by default a list with title, publisher or author, link, and access date). |
+| 1 | The central claims are supported, but a gap costs the reader trust or effort: a peripheral claim that needs a citation has none; a citation points to a home page instead of the exact page; inference reads as fact; sources lack details the profile's **Sources** field asks for (by default access dates and authors). |
 | 0 | A central claim or any specific number has no source, or a checked source does not say what the document claims. |
 
 ### 4. Structure
@@ -52,9 +52,9 @@ Full marks with the right parts for its profile and kind, main idea first, logic
 
 | Points | Anchor |
 | --- | --- |
-| 2 | The parts match the profile's **Right parts** and one dominant kind (see [KINDS.md](KINDS.md)); the main idea comes first; each section holds one idea under a heading that says what it is about; order follows the reader's need; nothing is said twice. |
-| 1 | One defect: a part the profile requires is missing; the conclusion is buried in the middle or end; two kinds are mixed (a tutorial that stops to be a reference); a heading is a bare label ("Details", "Other"); a point is repeated. |
-| 0 | Two or more of those defects, or no discernible order. |
+| 2 | The parts match the owner's constraints, the profile's **Right parts**, and one dominant kind (see [KINDS.md](KINDS.md)); the main idea comes first; order follows the reader's need. Trivial defects (a bare heading, a repeated sentence) don't change this. |
+| 1 | A defect costs the reader effort: a part the profile requires is missing; the conclusion is buried in the middle or end; two kinds are mixed (a tutorial that stops to be a reference); a point is repeated at length. |
+| 0 | The reader can't follow the document: no discernible order, or the main idea is lost among the parts. |
 
 ### 5. Readability and visuals
 
@@ -63,7 +63,7 @@ Full marks when the document is scannable, has no walls of text, and each visual
 | Points | Anchor |
 | --- | --- |
 | 2 | Paragraphs hold one idea and run around four lines; content that is a comparison, process, sequence, or quantity uses the table, diagram, numbered list, or chart that fits it; every visual has a caption or alt text, uses text as well as color, and renders in the destination as the profile's **Visuals that render** describes. |
-| 1 | One or two paragraphs run well past six lines or mix ideas, or one passage of prose clearly needs to be a table, list, diagram, or (where the profile's destination runs them) an interactive block, or one visual is decorative, lacks alt text, or won't render in the destination, or the document runs well past the profile's **Length** (more than about half again). |
+| 1 | A passage costs the reader effort: paragraphs that run well past six lines or mix ideas; prose that clearly needs to be a table, list, diagram, or (where the destination runs them) an interactive block; a visual that is decorative, lacks alt text, or won't render in the destination. Or the document ignores the owner's explicit length ("short", a word count), or runs well past the profile's **Length** (more than about half again). |
 | 0 | The document is mostly long paragraphs (a **wall of text**), or several visuals fail to render or only decorate. |
 
 A document loses nothing for having no diagram, chart, or interactive block when no passage needs one.

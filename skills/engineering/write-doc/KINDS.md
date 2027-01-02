@@ -1,6 +1,6 @@
 # Document kinds
 
-Each document has one dominant kind. Pick it from what the reader is doing when they open it; the profile's parts still apply (see [profiles/](profiles/)), and each kind below says what it adds or changes. A profile can narrow which kinds fit, and a profile's own parts win over a kind's. The first four follow Diátaxis ([compass](https://diataxis.fr/compass/)).
+Each document has one dominant kind. Pick it from what the reader is doing when they open it; the profile's parts still apply (see [profiles/](profiles/)), and each kind below says what it adds or changes. A profile can narrow which kinds fit. A profile's own parts win over a kind's, and the owner's constraints ("keep it short") win over both: keep the kind's parts that the constraints leave room for. The first four follow Diátaxis ([compass](https://diataxis.fr/compass/)).
 
 | Reader is... | and needs to... | Kind |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ When a document drifts into a second kind (a tutorial that stops to list every o
 - Opening: the recommendation or decision, who decides, and by when.
 - Body: the problem, the options compared on the same criteria (a table), the recommended option and why, costs and risks.
 - Close: the decision needed from the reader, open questions, and what happens next.
-- A recorded decision states who decided and when ("Ariel's decision, 2027-01-01").
+- A recorded decision states who decided and when, as the owner stated it; an undecided point stays an open question.
 
 ## Report / findings
 
