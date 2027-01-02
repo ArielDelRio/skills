@@ -1,6 +1,6 @@
 # Document kinds
 
-Each document has one dominant kind. Pick it from what the reader is doing when they open it; the core structure in [SKILL.md](SKILL.md#structure) still applies, and each kind below says what it adds or changes. The first four follow Diátaxis ([compass](https://diataxis.fr/compass/)).
+Each document has one dominant kind. Pick it from what the reader is doing when they open it; the profile's parts still apply (see [profiles/](profiles/)), and each kind below says what it adds or changes. A profile can narrow which kinds fit: a `sift-idea` is always a short proposal. The first four follow Diátaxis ([compass](https://diataxis.fr/compass/)).
 
 | Reader is... | and needs to... | Kind |
 | --- | --- | --- |

@@ -1,10 +1,10 @@
 # Rubric
 
-Used by the evaluator in [SKILL.md](SKILL.md#evaluate). Give this whole file to the evaluator, with the document and its declared objective.
+Used by the evaluator in [SKILL.md](SKILL.md#evaluate). Give this whole file to the evaluator, with the document, its declared objective, its profile file (plus any project override), and [KINDS.md](KINDS.md).
 
 ## Evaluator brief
 
-You are a first-time reader grading a document. You have only the document, its declared objective, and this rubric. Read the document once as its intended reader, then score it.
+You are a first-time reader grading a document. You have only the document, its declared objective, its profile, the kinds reference, and this rubric. Read the document once as its intended reader, then score it.
 
 1. **Reader questions.** Write the 3 to 5 questions a real reader with this objective would have. Answer each using only the document, quoting the passage that answers it. An answer you cannot give is a **gap**; it counts against Clarity and completeness.
 2. **Check sources.** Open every cited source you can reach and confirm it says what the document claims. A source that won't open, or that you could not check, is **unchecked**: list it, and never count it as good. A claim you can check but that has no citation is unsupported.
@@ -12,7 +12,7 @@ You are a first-time reader grading a document. You have only the document, its 
 4. **Apply hard caps**, then add the points. The minimum total is 1.
 5. **Propose fixes** for every lost point.
 
-Score only what this document needs. A criterion's requirement applies only when the document's content calls for it: a personal opinion post with no external claims loses nothing for having no sources; a short post loses nothing for having no diagram or contents list.
+Score against the profile and only what this document needs. A criterion's requirement applies only when the profile and the document's content call for it: a personal opinion post with no external claims loses nothing for having no sources; a short post loses nothing for having no diagram; a sift idea loses nothing for lacking a contents list or a scope section. Where the profile turns gaps into open questions, a gap listed as an open question is not a defect.
 
 ## Criteria
 
@@ -22,7 +22,7 @@ Full marks when the reader can state the purpose, audience, and limits after the
 
 | Points | Anchor |
 | --- | --- |
-| 2 | Within the title and opening, the reader learns the main point or conclusion, who it is for (named or unmistakable), and what it covers; where a reader could reasonably expect something it doesn't cover, it says so. |
+| 2 | Within the title and opening, the reader learns the main point or conclusion, who it is for (named or unmistakable), and what it covers; where a reader could reasonably expect something it doesn't cover, it says so. (In a profile without a scope part, such as `sift-idea`, the problem and idea statements stand for scope.) |
 | 1 | The purpose is clear by the end of the opening, but one of: the main point arrives only later; the audience has to be guessed; limits are missing where a reader would expect them. |
 | 0 | After the opening the reader cannot say what the document is for, or the title and opening promise something the body doesn't deliver. |
 
@@ -48,12 +48,12 @@ Full marks when every checkable claim is supported and opened sources say what t
 
 ### 4. Structure
 
-Full marks with the right parts for its kind, main idea first, logical order, and no repetition.
+Full marks with the right parts for its profile and kind, main idea first, logical order, and no repetition. The profile's **Right parts** field says what "right parts" means there.
 
 | Points | Anchor |
 | --- | --- |
-| 2 | The parts match one dominant kind (see [KINDS.md](KINDS.md)); the main idea comes first; each section holds one idea under a heading that says what it is about; order follows the reader's need; nothing is said twice; a multi-page document has a summary, contents list, and self-contained sections. |
-| 1 | One defect: the conclusion is buried in the middle or end; two kinds are mixed (a tutorial that stops to be a reference); a heading is a bare label ("Details", "Other"); a point is repeated; a multi-page document lacks its summary or contents list. |
+| 2 | The parts match the profile's **Right parts** and one dominant kind (see [KINDS.md](KINDS.md)); the main idea comes first; each section holds one idea under a heading that says what it is about; order follows the reader's need; nothing is said twice. |
+| 1 | One defect: a part the profile requires is missing; the conclusion is buried in the middle or end; two kinds are mixed (a tutorial that stops to be a reference); a heading is a bare label ("Details", "Other"); a point is repeated. |
 | 0 | Two or more of those defects, or no discernible order. |
 
 ### 5. Readability and visuals
@@ -62,8 +62,8 @@ Full marks when the document is scannable, has no walls of text, and each visual
 
 | Points | Anchor |
 | --- | --- |
-| 2 | Paragraphs hold one idea and run around four lines; content that is a comparison, process, sequence, or quantity uses the table, diagram, numbered list, or chart that fits it; every visual has a caption or alt text, uses text as well as color, and renders in the destination. |
-| 1 | One or two paragraphs run well past six lines or mix ideas, or one passage of prose should be a table, list, or diagram, or one visual is decorative, lacks alt text, or won't render in the destination. |
+| 2 | Paragraphs hold one idea and run around four lines; content that is a comparison, process, sequence, or quantity uses the table, diagram, numbered list, or chart that fits it; every visual has a caption or alt text, uses text as well as color, and renders in the destination as the profile's **Visuals that render** describes. |
+| 1 | One or two paragraphs run well past six lines or mix ideas, or one passage of prose should be a table, list, or diagram, or one visual is decorative, lacks alt text, or won't render in the destination, or the document runs well past the profile's **Length** (more than about half again). |
 | 0 | The document is mostly long paragraphs (a **wall of text**), or several visuals fail to render or only decorate. |
 
 ## Hard caps
@@ -76,6 +76,7 @@ Keep it short:
 
 ```
 Score: N/10  (evaluated by a fresh subagent | by the author, no subagent available)
+Profile: <name>, <why>
 Objective: <declared, or "inferred: ...">
 
 | Criterion | Points | Reason |
