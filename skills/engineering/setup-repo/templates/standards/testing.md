@@ -21,7 +21,7 @@ End-to-end tests protect the **critical journeys**: the user paths that define t
 1. Inventory entry points: routes, auth flows, forms that write data, payments and external integrations.
 2. List candidate journeys: sign-in, the main create/read/update path, submission or checkout.
 3. Drop the logic lower-level tests already cover. Keep what needs the real browser and server together: routing, auth cookies, hydration, cross-page state.
-4. Rank by user impact and likelihood of wiring breakage. Keep three to five, one happy path each; edge cases go down a level.
+4. Rank by user impact and likelihood of wiring breakage. Keep three to five, one happy path each, when component tests cover each screen; without that level, the main path of each screen is a journey too. Edge cases go down a level.
 5. For each, state the preconditions (seeded data, account), the auth strategy, the third-party calls to mock, and the user-visible assertion.
 6. Confirm the list with the user before writing any test.
 

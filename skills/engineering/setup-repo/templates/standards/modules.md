@@ -45,6 +45,7 @@ Modules sit in top-level folders, one per layer, so that a path tells where code
 | `client/api/` | The client's only way to the server | `shared/` |
 | `client/ui/` | Reusable components that know nothing about the product | Only itself |
 | `client/features/` | Screens and product components, one module per feature | `client/api/`, `client/ui/`, `shared/`, other features |
+| `client/routes/` | Routes or pages in the layout the framework requires, which render features | Everything in `client/`, `shared/` |
 
 Adapt the names to the framework and drop the layers the project lacks. A component belongs in `ui/` when it would make sense in another product; once it names a product concept, it belongs to a feature.
 
