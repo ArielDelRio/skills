@@ -40,4 +40,4 @@ A card's body can't be changed after creation: `add_cards` adds only cards new t
 
 ## Right parts
 
-Title, problem, idea, why it matters, and next step, plus open questions when gaps remain. It loses nothing for lacking scope, contents list, sources list, or diagrams.
+Title, problem, idea, why it matters, and next step, plus open questions when gaps remain. These parts replace the ones a kind in [KINDS.md](../KINDS.md) would add. It loses nothing for lacking scope, contents list, sources list, or diagrams.

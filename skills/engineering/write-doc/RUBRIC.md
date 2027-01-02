@@ -12,7 +12,7 @@ You are a first-time reader grading a document. You have only the document, its 
 4. **Apply hard caps**, then add the points. The minimum total is 1.
 5. **Propose fixes** for every lost point.
 
-Score against the profile and only what this document needs. A criterion's requirement applies only when the profile and the document's content call for it: a personal opinion post with no external claims loses nothing for having no sources; a short post loses nothing for having no diagram; a sift idea loses nothing for lacking a contents list or a scope section. Where the profile turns gaps into open questions, a gap listed as an open question is not a defect.
+Score against the profile and only what this document needs. A criterion's requirement applies only when the profile and the document's content call for it: a personal opinion post with no external claims loses nothing for having no sources; a short post loses nothing for having no diagram; a short profile loses nothing for lacking parts its **Right parts** field leaves out. Where the profile turns gaps into open questions, a gap listed as an open question is not a defect.
 
 ## Criteria
 
@@ -22,7 +22,7 @@ Full marks when the reader can state the purpose, audience, and limits after the
 
 | Points | Anchor |
 | --- | --- |
-| 2 | Within the title and opening, the reader learns the main point or conclusion, who it is for (named or unmistakable), and what it covers; where a reader could reasonably expect something it doesn't cover, it says so. (In a profile without a scope part, such as `sift-idea`, the problem and idea statements stand for scope.) |
+| 2 | Within the title and opening, the reader learns the main point or conclusion, who it is for (named or unmistakable), and what it covers; where a reader could reasonably expect something it doesn't cover, it says so. (In a profile without a scope part, its opening parts stand for scope.) |
 | 1 | The purpose is clear by the end of the opening, but one of: the main point arrives only later; the audience has to be guessed; limits are missing where a reader would expect them. |
 | 0 | After the opening the reader cannot say what the document is for, or the title and opening promise something the body doesn't deliver. |
 
@@ -42,7 +42,7 @@ Full marks when every checkable claim is supported and opened sources say what t
 
 | Points | Anchor |
 | --- | --- |
-| 2 | Every external fact, number, quote, and claim about how a tool behaves has an inline citation to the exact page, and each checked source supports it; owner experience and inference are labelled as such; claims sit beside their evidence (example, data, code, test result); the sources list has title, publisher or author, link, and access date. |
+| 2 | Every external fact, number, quote, and claim about how a tool behaves has an inline citation to the exact page, and each checked source supports it; owner experience and inference are labelled as such; claims sit beside their evidence (example, data, code, test result); sources are shown the way the profile's **Sources** field says (by default a list with title, publisher or author, link, and access date). |
 | 1 | The central claims are supported, but one of: a peripheral claim has no source; a citation points to a home page instead of the exact page; inference reads as fact; the sources list lacks access dates or authors. |
 | 0 | A central claim or any specific number has no source, or a checked source does not say what the document claims. |
 

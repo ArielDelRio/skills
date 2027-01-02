@@ -1,10 +1,10 @@
 # Profile: studio-post
 
 - **When it applies**: a post in Studio.
-- **Reader**: the audience of the Studio project the post goes to; ask only if the brief leaves it open and it changes the post.
+- **Reader**: the audience of the Studio project the post goes to.
 - **Language**: the owner's.
 
-Call Studio's `get_writing_guide` before writing, and follow it for blocks, saving, and checking. It is the source of truth for Studio; where it and this file disagree, it wins. If it can't be reached, say so in the handover and follow this file.
+Call Studio's `get_writing_guide` first, before any other Studio call or drafting, and follow it for blocks, saving, and checking. It is the source of truth for Studio; where it and this file disagree, it wins. If it can't be reached, say so in the handover and follow this file.
 
 ## Parts, in order
 
@@ -16,7 +16,7 @@ One screen to a few pages, as the objective needs.
 
 ## Sources
 
-As [general](general.md): inline numbered citations to the exact page and a sources list with title, publisher or author, link, access date.
+As [general](general.md).
 
 ## Visuals that render
 

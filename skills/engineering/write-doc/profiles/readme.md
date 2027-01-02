@@ -23,7 +23,7 @@ Around 150 lines; detail moves to linked pages.
 
 ## Sources
 
-Only for external claims (performance figures, compatibility, comparisons): inline links to the exact page. The project's own behaviour is shown by examples that run, not cited.
+Only for external claims (performance figures, compatibility, comparisons): inline links to the exact page. The project's own behaviour is supported by examples that run.
 
 ## Visuals that render
 
@@ -32,7 +32,7 @@ Only for external claims (performance figures, compatibility, comparisons): inli
 
 ## Delivery
 
-An edit in a branch, offered as a draft pull request or left as a local change for review: the reversible form.
+The edited file, left as an uncommitted local change for review: the reversible form. Commit, push, or open a pull request only when the owner asks.
 
 ## Right parts
 

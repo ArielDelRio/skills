@@ -41,7 +41,7 @@ For an unknown destination, write plain Markdown that any renderer shows correct
 
 ## Delivery
 
-A local file, or a branch and a draft pull request in a repo. Both are the reversible form; nothing here publishes.
+A local file, or an uncommitted change in a repo: the reversible form. Commit, push, or open a pull request only when the owner asks.
 
 ## Right parts
 

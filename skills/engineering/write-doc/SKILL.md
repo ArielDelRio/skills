@@ -1,6 +1,6 @@
 ---
 name: write-doc
-description: "Write or evaluate a post or document (one page or several, any subject) so it is scannable, complete, and every claim is traceable. Use when the user wants a post, article, guide, README, proposal, idea card, report, or write-up drafted from an idea, notes, or a conversation, or wants an existing document scored, reviewed, or improved."
+description: "Write or evaluate a post or document to one quality bar, with every claim traceable. Use when the user wants a post, README, or idea card drafted from an idea, notes, or a conversation, or wants an existing document scored or reviewed."
 ---
 
 # Write doc
@@ -14,7 +14,7 @@ The skill has two layers:
 
 Document **kind** (how-to, decision, report...) is a separate axis, in [KINDS.md](KINDS.md); a profile can narrow which kinds fit.
 
-Write in the owner's language (the one they write to you in) unless the profile or the project says otherwise.
+Write in the owner's language (the one they write to you in) unless the profile or the project says otherwise. A repo's own documentation standard wins over this skill where they conflict.
 
 Two modes:
 
@@ -25,10 +25,13 @@ Two modes:
 
 First match wins:
 
-1. What the owner says in the request.
-2. The project's configuration, `docs/agents/write-doc.md` ([format](#project-configuration)).
-3. The evident destination: a Studio post → `studio-post`; a sift card → `sift-idea`; a `README.md` → `readme`.
-4. `general`, unless the content fits another profile's "When it applies" just as well (an idea with no destination named could be a `sift-idea`); then ask which one, with your recommendation.
+1. The profile or style the owner names. It always wins, including over the project configuration.
+2. The destination evident in the request: a README file → `readme`; a Studio post → `studio-post`; a sift card → `sift-idea`. "Write the README" in a repo whose configuration defaults to `studio-post` still uses `readme`.
+3. The project's configuration, `docs/agents/write-doc.md` ([format](#project-configuration)).
+4. With no configuration, identify it from the project and where you are running: repo name and remote, `AGENTS.md`, the docs already there, the connected tools the task itself uses. A Studio or sift tool merely being connected is not evidence.
+5. `general`.
+
+If step 4 leaves two profiles that would give clearly different documents, ask which one, with your recommendation.
 
 | Profile | For |
 | --- | --- |
@@ -91,12 +94,12 @@ Prefer primary sources: official docs, source code, specs, the original study or
 Sort every claim into one of three labels and keep them distinct in the text:
 
 - **Sourced fact**: cited to the exact page, shown the way the profile says.
-- **Owner's experience or decision**: attributed, for example "Ariel's decision, 2027-01-01".
+- **Owner's experience or decision**: attributed by name and date, for example "Ariel's decision, 2027-01-01".
 - **Inference**: labelled as such ("this suggests", "likely").
 
 When two sources disagree, prefer the more specific and more recent one, and mention the disagreement if the claim matters to the objective. A claim with no source found gets softened, removed, or stated as unverified. Never invent a source or cite one you did not open. Private sources and private information stay out of a public document; ask the owner when in doubt.
 
-Done when every external fact, number, quote, and claim about how a tool behaves has an opened source or has been softened or removed.
+Done when every external fact, number, quote, and claim about how a third-party tool behaves has an opened source or has been softened or removed.
 
 ### 4. Outline, then write
 
@@ -112,7 +115,7 @@ Done when the score is 10, or two fix passes are spent and each remaining lost p
 
 ### 6. Deliver
 
-Follow what the owner said about delivery, in the request, standing instructions, or project configuration: review a preview first, or build/publish directly. If they said nothing, do not ask: create it in the profile's reversible form and give the link or path. A preview never publishes; publishing publicly always needs the owner's explicit word.
+Follow what the owner said about delivery, in the request, standing instructions, project configuration, or the project's own conventions (for example drafts kept as files in the repo): review a preview first, or build/publish directly. If they said nothing, do not ask: create it in the profile's reversible form and give the link or path. A preview never publishes; publishing publicly always needs the owner's explicit word.
 
 Hand over, short: the link or path, the profile and why, the final score with what keeps it below 10, the assumptions made, and anything left unchecked.
 
