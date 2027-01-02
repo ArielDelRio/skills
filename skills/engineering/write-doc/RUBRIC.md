@@ -28,7 +28,7 @@ Full marks when the reader can state the purpose, audience, and limits after the
 
 ### 2. Clarity and completeness
 
-Full marks when no ambiguous statement, undefined term, contradiction, or unanswered question stands between the reader and the objective.
+Full marks when no ambiguous statement, undefined term, contradiction, or unanswered question stops or misleads the reader on the way to the objective.
 
 | Points | Anchor |
 | --- | --- |
@@ -44,11 +44,11 @@ Full marks when every checkable claim is supported and opened sources say what t
 | --- | --- |
 | 2 | Every claim the profile's **Sources** field says needs a citation (by default: external facts, numbers, quotes, and claims about how a third-party tool behaves) is cited to the exact page, and each checked source supports it; owner experience and inference are labelled as such; claims sit beside their evidence (example, data, code, test result); sources are shown the way the profile's **Sources** field says (by default a list with title, publisher or author, link, and access date). |
 | 1 | The central claims are supported, but a gap costs the reader trust or effort: a peripheral claim that needs a citation has none; a citation points to a home page instead of the exact page; inference reads as fact; sources lack details the profile's **Sources** field asks for (by default access dates and authors). |
-| 0 | A central claim or any specific number has no source, or a checked source does not say what the document claims. |
+| 0 | A central claim or a specific number that the profile's **Sources** field says needs a citation has none, or a checked source does not say what the document claims. |
 
 ### 4. Structure
 
-Full marks with the right parts for its profile and kind, main idea first, logical order, and no repetition. The profile's **Right parts** field says what "right parts" means there.
+Full marks with the right parts for its profile and kind, main idea first, and an order that serves the reader. The profile's **Right parts** field says what "right parts" means there.
 
 | Points | Anchor |
 | --- | --- |

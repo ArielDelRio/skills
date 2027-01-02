@@ -24,9 +24,9 @@ A field can point to an existing standard or guide instead of restating it ("Par
 
 ```markdown
 # write-doc
-<!-- write-doc v1.0.0 -->
+<!-- write-doc v<version> -->
 
-- Default profile: blog-post (or `none`, so documents no profile's use matches choose as the skill says)
+- Default profile: blog-post
 
 ## Profile: blog-post
 
@@ -47,7 +47,7 @@ A field can point to an existing standard or guide instead of restating it ("Par
 - Everything else: as `blog-post`
 ```
 
-Point to it from the project's `AGENTS.md` with one line: "Posts and documents: see `docs/agents/write-doc.md`."
+`Default profile: none` is also valid: documents that no profile's use matches then choose as the skill says. Point to the file from the project's `AGENTS.md` with one line: "Posts and documents: see `docs/agents/write-doc.md`."
 
 ## Update an existing file
 
@@ -78,7 +78,7 @@ Done when every question is answered or the owner accepts the recommendations.
 
 ### 3. Draft
 
-Write the file in the repo's documentation language, in the format above, with `<!-- write-doc v<version> -->` (the skill's `metadata.version`) as its second line: each profile with every field, the default, and the `AGENTS.md` pointer line. Where a standard or guide already covers a field, point to it. Drop any line that would lower the fixed core or the rubric's caps. When updating, show the change as a diff against the current file.
+Write the file in the repo's documentation language, in the format above, with `<!-- write-doc v<version> -->` (the skill's `metadata.version`) as its second line: each profile with every field, the default, and the `AGENTS.md` pointer line. Where a standard or guide already covers a field, point to it. Flag any line that would lower the fixed core or the rubric's caps; the skill ignores such lines. When updating, show the change as a diff against the current file.
 
 Show the draft to the owner. Done when the owner has the full draft or diff.
 

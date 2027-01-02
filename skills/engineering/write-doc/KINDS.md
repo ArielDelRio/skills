@@ -41,7 +41,7 @@ When a document drifts into a second kind (a tutorial that stops to list every o
 
 ## Decision / proposal
 
-- Opening: the recommendation or decision, who decides, and by when.
+- Opening: the recommendation or decision, and who decides by when as the owner stated it; an unknown decider or date is an open question.
 - Body: the problem, the options compared on the same criteria (a table), the recommended option and why, costs and risks.
 - Close: the decision needed from the reader, open questions, and what happens next.
 - A recorded decision states who decided and when, as the owner stated it; an undecided point stays an open question.
