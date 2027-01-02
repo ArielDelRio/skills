@@ -1,4 +1,4 @@
-<!-- setup-ariel-skills v<version> -->
+<!-- setup-repo v<version> -->
 <!-- aligned-with: wondelai/skills software-design-philosophy 36ce075918eaf104dcce248e13b3ded39b3badba -->
 # Software design philosophy
 

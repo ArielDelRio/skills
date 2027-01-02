@@ -1,4 +1,4 @@
-<!-- setup-ariel-skills v<version> -->
+<!-- setup-repo v<version> -->
 <!-- aligned-with: wshobson/agents plugins/backend-development/skills/architecture-patterns 0f73766f80b0b5eb6aa9faaa2fdf90df85a6793f -->
 # Clean Architecture
 

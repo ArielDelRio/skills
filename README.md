@@ -22,16 +22,16 @@ Add `-g` to install for your user instead of the current project. List the skill
 
 ## Set up a repo
 
-In the repo, run `/setup-ariel-skills` (Claude Code) or `$setup-ariel-skills` (Codex). It:
+In the repo, run `/setup-repo` (Claude Code) or `$setup-repo` (Codex). It:
 
 1. Runs `curate-agents-md`, so `AGENTS.md` is the single instruction file and no `CLAUDE.md` shadows it.
 2. Detects the stack and proposes **recommendations** per stack (`core`, `architecture`, `modules`, `testing`, `typescript`, `web-ui`, `react`, `workers`, `vitest`, `playwright`, `mutation`, `property-based`), each one optional.
 3. Shows a draft of everything it will write and waits for your confirmation.
 4. Writes a managed block into `AGENTS.md`, writes `CODING_STANDARDS.md` with the applicable standards in `docs/standards/`, and installs the recommended skills at project level, recorded in `skills-lock.json`.
-5. Sets up [Matt Pocock's workflow](./skills/engineering/setup-ariel-skills/MATT-WORKFLOW.md) (grill, implement, code-review, pr, retro): offers to install his skills, runs his setup here, and writes its block into `AGENTS.md`.
+5. Sets up [Matt Pocock's workflow](./skills/engineering/setup-repo/MATT-WORKFLOW.md) (grill, implement, code-review, pr, retro): offers to install his skills, runs his setup here, and writes its block into `AGENTS.md`.
 6. Verifies links, installed skills, the repo's check commands, and that each workflow step is ready.
 
-Re-running it is safe: it only changes its own managed block, shows diffs for edited standards, and never updates third-party skills on its own. See [RECOMMENDATIONS.md](./skills/engineering/setup-ariel-skills/RECOMMENDATIONS.md) for what each recommendation installs.
+Re-running it is safe: it only changes its own managed block, shows diffs for edited standards, and never updates third-party skills on its own. See [RECOMMENDATIONS.md](./skills/engineering/setup-repo/RECOMMENDATIONS.md) for what each recommendation installs.
 
 ## Skills
 
@@ -39,7 +39,7 @@ Re-running it is safe: it only changes its own managed block, shows diffs for ed
 
 User-invoked:
 
-- **[setup-ariel-skills](./skills/engineering/setup-ariel-skills/SKILL.md)**: Prepare this repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Safe to re-run to update.
+- **[setup-repo](./skills/engineering/setup-repo/SKILL.md)**: Prepare this repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Safe to re-run to update.
 
 Model-invoked:
 

@@ -29,7 +29,7 @@ Skills that write files into other repositories carry `metadata.version` in thei
 
 ## Standards and their skills
 
-Each standard template in `skills/engineering/setup-ariel-skills/templates/standards/` derived from an upstream skill carries an `aligned-with` stamp (upstream repo, skill path, commit) and a precedence table listing where it overrides its supporting skill. Run `skills/engineering/setup-ariel-skills/scripts/check-drift.sh` before releasing a new setup version; for each drifted standard, review the upstream diff, update the standard and its table, then move the stamp to the reviewed commit.
+Each standard template in `skills/engineering/setup-repo/templates/standards/` derived from an upstream skill carries an `aligned-with` stamp (upstream repo, skill path, commit) and a precedence table listing where it overrides its supporting skill. Run `skills/engineering/setup-repo/scripts/check-drift.sh` before releasing a new setup version; for each drifted standard, review the upstream diff, update the standard and its table, then move the stamp to the reviewed commit.
 
 ## Writing
 

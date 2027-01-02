@@ -4,7 +4,7 @@
 - **Reader**: a developer or agent deciding whether to use the project, then getting it running.
 - **Language and tone**: the repo's existing documentation language, English if none; plain and direct.
 
-If the repo has its own documentation standard (for example `docs/standards/documentation.md`, written by `setup-ariel-skills`), follow it: it wins over this file.
+If the repo has its own documentation standard (for example `docs/standards/documentation.md`, written by `setup-repo`), follow it: it wins over this file.
 
 ## Parts, in order
 

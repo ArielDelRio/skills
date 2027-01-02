@@ -1,6 +1,6 @@
 # Testing strategies for the setup skill
 
-Research date: 2026-10-27. Scope: input for `skills/engineering/setup-ariel-skills/`, which recommends opt-in, stack-specific testing practices and agent skills. Sources are primary (official docs, author blogs/repos, papers). Claims marked "Inference" are mine and not stated by the source.
+Research date: 2026-10-27. Scope: input for `skills/engineering/setup-repo/`, which recommends opt-in, stack-specific testing practices and agent skills. Sources are primary (official docs, author blogs/repos, papers). Claims marked "Inference" are mine and not stated by the source.
 
 Baseline that must not be duplicated: Matt Pocock's `tdd` skill (red-green loop, tests through public interfaces at pre-agreed seams, mock only at system boundaries, implementation-coupled / tautological / horizontal-slicing anti-patterns) and `diagnosing-bugs` (build a tight red-capable feedback loop; property/fuzz loops and differential loops as bug repro techniques). Local copies: `~/.agents/skills/tdd/`, `~/.agents/skills/diagnosing-bugs/`; upstream: [mattpocock/skills](https://github.com/mattpocock/skills).
 

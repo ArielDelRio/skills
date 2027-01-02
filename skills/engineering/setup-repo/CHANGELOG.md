@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.11.0
+
+- Renamed from `setup-ariel-skills` to `setup-repo`, following the repo's verb-object naming. Markers and stamps now say `setup-repo`; a run on a repo with the legacy `setup-ariel-skills` markers or stamps rewrites them. Invoke it as `/setup-repo` (Claude Code) or `$setup-repo` (Codex).
+- Fixes from an end-to-end evaluation on three repos (a new one, an upgrade from 0.7.1, and local edits with a re-run):
+  - Local edits inside the managed block are shown in the draft to keep or drop, instead of being replaced by the template.
+  - Equivalent sections outside the block are adopted with or without markers, and a missing `AGENTS.md` is created.
+  - Verification accepts skills skipped in Section B instead of requiring them in `skills-lock.json`.
+  - Every managed file gets this version's stamp, even when left as it is. The `aligned-with` stamp comes from the template and only the drift review moves it.
+  - Comparison with a template ignores formatting and the `modules.md` Layers table, so a re-run on an unchanged repo shows no diff.
+  - On an upgrade, the findings summarise the changelog entries since the installed version.
+  - User-level skills are read from the user's skill folders and plugins, not from the project the session started in.
+  - `RECOMMENDATIONS.md` names `CODING_STANDARDS.md` where it still said `README.md`.
+
 ## 0.10.2
 
 - Move the `aligned-with` stamp of the software design philosophy template to wondelai/skills `36ce075`. The upstream changes touch nothing in the skill's folder, so the standard needs no edits.

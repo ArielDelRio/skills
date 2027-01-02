@@ -1,4 +1,4 @@
-<!-- setup-ariel-skills v<version> -->
+<!-- setup-repo v<version> -->
 # Documentation
 
 ## Scope and authority

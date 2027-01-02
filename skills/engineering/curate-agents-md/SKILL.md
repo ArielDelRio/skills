@@ -30,7 +30,7 @@ For each `CLAUDE.md` (including `.claude/CLAUDE.md`), classify it as: **import-o
 Note the **managed blocks** written by other skills. Each one stays exactly as written and is moved as a single unit:
 
 - `## Agent skills` with `### Issue tracker` / `### Triage labels` / `### Domain docs` subsections: owned by `setup-matt-pocock-skills`.
-- Content between `<!-- setup-ariel-skills:start ... -->` and `<!-- setup-ariel-skills:end -->`: owned by `setup-ariel-skills`.
+- Content between `<!-- setup-repo:start ... -->` and `<!-- setup-repo:end -->` (or the legacy `setup-ariel-skills` markers): owned by `setup-repo`.
 
 The completion criterion: every instruction file is listed with its classification and its managed blocks.
 
