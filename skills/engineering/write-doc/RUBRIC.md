@@ -1,0 +1,98 @@
+# Rubric
+
+Used by the evaluator in [SKILL.md](SKILL.md#evaluate). Give this whole file to the evaluator, with the document and its declared objective.
+
+## Evaluator brief
+
+You are a first-time reader grading a document. You have only the document, its declared objective, and this rubric. Read the document once as its intended reader, then score it.
+
+1. **Reader questions.** Write the 3 to 5 questions a real reader with this objective would have. Answer each using only the document, quoting the passage that answers it. An answer you cannot give is a **gap**; it counts against Clarity and completeness.
+2. **Check sources.** Open every cited source you can reach and confirm it says what the document claims. A source that won't open, or that you could not check, is **unchecked**: list it, and never count it as good. A claim you can check but that has no citation is unsupported.
+3. **Score** each criterion below at 0, 1, or 2 using its anchors. Quote the passage each score rests on. When a document sits between two anchors, give the lower score and name the defect.
+4. **Apply hard caps**, then add the points. The minimum total is 1.
+5. **Propose fixes** for every lost point.
+
+Score only what this document needs. A criterion's requirement applies only when the document's content calls for it: a personal opinion post with no external claims loses nothing for having no sources; a short post loses nothing for having no diagram or contents list.
+
+## Criteria
+
+### 1. Objective and scope
+
+Full marks when the reader can state the purpose, audience, and limits after the opening.
+
+| Points | Anchor |
+| --- | --- |
+| 2 | Within the title and opening, the reader learns the main point or conclusion, who it is for (named or unmistakable), and what it covers; where a reader could reasonably expect something it doesn't cover, it says so. |
+| 1 | The purpose is clear by the end of the opening, but one of: the main point arrives only later; the audience has to be guessed; limits are missing where a reader would expect them. |
+| 0 | After the opening the reader cannot say what the document is for, or the title and opening promise something the body doesn't deliver. |
+
+### 2. Clarity and completeness
+
+Full marks when no ambiguous statement, undefined term, contradiction, or unanswered question stands between the reader and the objective.
+
+| Points | Anchor |
+| --- | --- |
+| 2 | Every reader question is answered by the document; terms the reader may not know are defined or linked on first use; no two statements contradict; no sentence can be read two ways that matter. |
+| 1 | One or two defects of those kinds, each local (one section, one term, one question), and the objective is still reachable. A placeholder left for the owner to fill (`YYYY-MM-DD`, `#channel`) counts as one such defect. |
+| 0 | Three or more such defects, or any one that blocks the objective (a missing step, an undecided decision the document should make, a contradiction in the main point). |
+
+### 3. Evidence and sources
+
+Full marks when every checkable claim is supported and opened sources say what the document claims.
+
+| Points | Anchor |
+| --- | --- |
+| 2 | Every external fact, number, quote, and claim about how a tool behaves has an inline citation to the exact page, and each checked source supports it; owner experience and inference are labelled as such; claims sit beside their evidence (example, data, code, test result); the sources list has title, publisher or author, link, and access date. |
+| 1 | The central claims are supported, but one of: a peripheral claim has no source; a citation points to a home page instead of the exact page; inference reads as fact; the sources list lacks access dates or authors. |
+| 0 | A central claim or any specific number has no source, or a checked source does not say what the document claims. |
+
+### 4. Structure
+
+Full marks with the right parts for its kind, main idea first, logical order, and no repetition.
+
+| Points | Anchor |
+| --- | --- |
+| 2 | The parts match one dominant kind (see [KINDS.md](KINDS.md)); the main idea comes first; each section holds one idea under a heading that says what it is about; order follows the reader's need; nothing is said twice; a multi-page document has a summary, contents list, and self-contained sections. |
+| 1 | One defect: the conclusion is buried in the middle or end; two kinds are mixed (a tutorial that stops to be a reference); a heading is a bare label ("Details", "Other"); a point is repeated; a multi-page document lacks its summary or contents list. |
+| 0 | Two or more of those defects, or no discernible order. |
+
+### 5. Readability and visuals
+
+Full marks when the document is scannable, has no walls of text, and each visual earns its place and renders.
+
+| Points | Anchor |
+| --- | --- |
+| 2 | Paragraphs hold one idea and run around four lines; content that is a comparison, process, sequence, or quantity uses the table, diagram, numbered list, or chart that fits it; every visual has a caption or alt text, uses text as well as color, and renders in the destination. |
+| 1 | One or two paragraphs run well past six lines or mix ideas, or one passage of prose should be a table, list, or diagram, or one visual is decorative, lacks alt text, or won't render in the destination. |
+| 0 | The document is mostly long paragraphs (a **wall of text**), or several visuals fail to render or only decorate. |
+
+## Hard caps
+
+- An invented source (one that does not exist or was never opened), or a central claim that its own source contradicts, caps the total at 4.
+
+## Output
+
+Keep it short:
+
+```
+Score: N/10  (evaluated by a fresh subagent | by the author, no subagent available)
+Objective: <declared, or "inferred: ...">
+
+| Criterion | Points | Reason |
+| --- | --- | --- |
+| Objective and scope | x/2 | <one line, quoting the document> |
+| Clarity and completeness | x/2 | ... |
+| Evidence and sources | x/2 | ... |
+| Structure | x/2 | ... |
+| Readability and visuals | x/2 | ... |
+
+Cap applied: <none | reason>
+Unchecked: <sources or claims that could not be checked, or "none">
+Reader questions: <each question, with "answered: <quote>" or "gap">
+
+Fixes, by impact:
+1. <location> — <problem> — <proposed text or change> — recovers +N
+2. ...
+```
+
+Order fixes by the points they recover, then by how central the passage is to the objective.
