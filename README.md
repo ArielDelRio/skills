@@ -45,7 +45,7 @@ Model-invoked:
 
 - **[curate-agents-md](./skills/engineering/curate-agents-md/SKILL.md)**: Consolidate and audit a repo's agent instruction files so `AGENTS.md` is the single source and no `CLAUDE.md` shadows it.
 - **[setup-pwa](./skills/engineering/setup-pwa/SKILL.md)**: Make a web app installable as a standalone PWA on Android, iOS, and desktop, with its own icon, name, and colors.
-- **[write-doc](./skills/engineering/write-doc/SKILL.md)**: Write or evaluate a post or document so it is scannable, complete, and every claim is traceable, with a 1-10 score and fixes.
+- **[write-doc](./skills/engineering/write-doc/SKILL.md)**: Write or evaluate a post or document so it is scannable, complete, and every claim is traceable, with a 1-10 score and fixes. Projects keep their own writing profiles in `docs/agents/write-doc.md`.
 
 ## Structure
 

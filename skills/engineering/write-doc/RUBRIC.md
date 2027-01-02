@@ -63,8 +63,10 @@ Full marks when the document is scannable, has no walls of text, and each visual
 | Points | Anchor |
 | --- | --- |
 | 2 | Paragraphs hold one idea and run around four lines; content that is a comparison, process, sequence, or quantity uses the table, diagram, numbered list, or chart that fits it; every visual has a caption or alt text, uses text as well as color, and renders in the destination as the profile's **Visuals that render** describes. |
-| 1 | One or two paragraphs run well past six lines or mix ideas, or one passage of prose should be a table, list, or diagram, or one visual is decorative, lacks alt text, or won't render in the destination, or the document runs well past the profile's **Length** (more than about half again). |
+| 1 | One or two paragraphs run well past six lines or mix ideas, or one passage of prose should be a table, list, diagram, or (where the profile's destination runs them) an interactive block, or one visual is decorative, lacks alt text, or won't render in the destination, or the document runs well past the profile's **Length** (more than about half again). |
 | 0 | The document is mostly long paragraphs (a **wall of text**), or several visuals fail to render or only decorate. |
+
+A document loses nothing for having no diagram, chart, or interactive block when no passage needs one.
 
 ## Hard caps
 

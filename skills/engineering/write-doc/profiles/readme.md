@@ -2,7 +2,7 @@
 
 - **When it applies**: a repository or npm package `README.md`.
 - **Reader**: a developer or agent deciding whether to use the project, then getting it running.
-- **Language**: the repo's existing documentation language; English if none.
+- **Language and tone**: the repo's existing documentation language, English if none; plain and direct.
 
 If the repo has its own documentation standard (for example `docs/standards/documentation.md`, written by `setup-ariel-skills`), follow it: it wins over this file.
 
@@ -27,6 +27,7 @@ Only for external claims (performance figures, compatibility, comparisons): inli
 
 ## Visuals that render
 
+- Interactive blocks don't run here.
 - On GitHub: GFM, Mermaid code blocks, and `> [!NOTE]`-style alerts.
 - On the npm page the same README renders too; keep to plain GFM (tables, fenced code, lists) for anything the npm reader needs, since Mermaid and GitHub alerts are GitHub features.
 

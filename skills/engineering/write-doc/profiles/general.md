@@ -2,7 +2,7 @@
 
 - **When it applies**: no other profile matches; the default.
 - **Reader**: whoever the brief names; assume a smart reader new to the subject unless told otherwise.
-- **Language**: the owner's.
+- **Language and tone**: the owner's language; plain and direct.
 
 ## Parts, in order
 
@@ -36,6 +36,8 @@ Check the destination before choosing a format.
 | --- | --- | --- |
 | GitHub (issue, PR, wiki, `.md` in a repo) | Mermaid code block | `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]` |
 | Unknown | A table, a numbered list, or an image with alt text | Plain blockquote with a bold lead (`> **Warning:** ...`) |
+
+Interactive blocks don't run here.
 
 For an unknown destination, write plain Markdown that any renderer shows correctly (headings, lists, tables, links, fenced code, blockquotes) and say in the handover that the format was kept plain for that reason.
 

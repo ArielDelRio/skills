@@ -1,6 +1,6 @@
 ---
 name: write-doc
-description: "Write or evaluate a post or document to one quality bar, with every claim traceable. Use when the user wants a post, README, or idea card drafted from an idea, notes, or a conversation, or wants an existing document scored or reviewed."
+description: "Write or evaluate a post or document to one quality bar, with every claim traceable. Use when the user wants a post, README, or write-up drafted from an idea, notes, or a conversation, wants an existing document scored or reviewed, or wants a writing profile for a project."
 ---
 
 # Write doc
@@ -10,58 +10,47 @@ One quality bar for any post or document: **conclusion first**, no walls of text
 The skill has two layers:
 
 - **Fixed core**, always applies: a clear objective, gaps closed, claims supported, no walls of text, the owner's preview/direct choice, and the 1-10 rubric with its caps. It lives in this file and [RUBRIC.md](RUBRIC.md).
-- **Profile**, varies by destination: reader, parts, length, language, how sources show, what renders, how it is delivered. One file per profile in [profiles/](profiles/). A profile may narrow the core; it never lowers it.
+- **Profile**, varies by destination: reader, parts, length, language, how sources show, what renders, how it is delivered. The skill ships two built-in profiles that work anywhere, [general](profiles/general.md) and [readme](profiles/readme.md); a profile tied to one project lives in that project's repo ([Project profiles](#project-profiles)). A profile may narrow the core; it never lowers it.
 
 Document **kind** (how-to, decision, report...) is a separate axis, in [KINDS.md](KINDS.md); a profile can narrow which kinds fit.
 
-Write in the owner's language (the one they write to you in) unless the profile or the project says otherwise. A repo's own documentation standard wins over this skill where they conflict.
+Write in the owner's language (the one they write to you in) unless the profile says otherwise. A repo's own documentation standard wins over this skill where they conflict.
 
-Two modes:
+Three modes:
 
 - **Create**: an idea, notes, or a conversation becomes a finished document. Follow [Create](#create).
-- **Evaluate**: an existing document (file, URL, pasted text, Studio post, sift card) gets a score, the reasons, and proposed fixes. Follow [Evaluate](#evaluate). Evaluating is read-only: apply fixes only when the owner asks.
+- **Evaluate**: an existing document (file, URL, pasted text, a post in another tool) gets a score, the reasons, and proposed fixes. Follow [Evaluate](#evaluate). Evaluating is read-only: apply fixes only when the owner asks.
+- **Profile** (`/write-doc profile`): create or update a project's profile file. Follow [PROFILE-MODE.md](PROFILE-MODE.md).
 
 ## Choose the profile
 
 First match wins:
 
 1. The profile or style the owner names. It always wins, including over the project configuration.
-2. The destination evident in the request: a README file → `readme`; a Studio post → `studio-post`; a sift card → `sift-idea`. "Write the README" in a repo whose configuration defaults to `studio-post` still uses `readme`.
-3. The project's configuration, `docs/agents/write-doc.md` ([format](#project-configuration)).
-4. With no configuration, identify it from the project and where you are running: repo name and remote, `AGENTS.md`, the docs already there, the connected tools the task itself uses. A Studio or sift tool merely being connected is not evidence.
+2. The destination evident in the request. A README file uses the project's README profile if it defines one, else the built-in `readme`. A destination that belongs to another project follows [Writing for another project](#writing-for-another-project).
+3. The project configuration, `docs/agents/write-doc.md`: the profile it assigns to this kind of document, else its default.
+4. With no configuration, identify the destination from the project and where you are running: repo name and remote, `AGENTS.md`, the docs already there, the connected tools the task itself uses. A tool merely being connected is not evidence. If the destination belongs to another project, follow [Writing for another project](#writing-for-another-project).
 5. `general`.
 
 If step 4 leaves two profiles that would give clearly different documents, ask which one, with your recommendation.
 
-| Profile | For |
-| --- | --- |
-| [studio-post](profiles/studio-post.md) | A post in Studio |
-| [sift-idea](profiles/sift-idea.md) | An idea or proposal as a sift card |
-| [readme](profiles/readme.md) | A repo or npm package README |
-| [general](profiles/general.md) | Anything else; the default structure |
+Say in one line which profile you used and why, so the owner can correct it. Then read the profile; its fields override the defaults in this file.
 
-Say in one line which profile you used and why. Then read the profile file; its fields override the defaults in this file.
+## Project profiles
 
-## Project configuration
+A project keeps its own profiles in `docs/agents/write-doc.md`, pointed to from its `AGENTS.md` (for example: "Posts and documents: see `docs/agents/write-doc.md`."). The file holds one or more full profiles with the same fields as the built-in ones, says which is the default, and which kinds of document use another. It cannot lower the fixed core or the rubric's caps; ignore any line that tries, and say so. [PROFILE-MODE.md](PROFILE-MODE.md) has the format and creates the file.
 
-A project can set defaults in `docs/agents/write-doc.md`, pointed to from its `AGENTS.md` (for example: "Posts and documents: see `docs/agents/write-doc.md`."). It names the default profile and where documents go, can change a profile's parts, length, language, or default delivery, and can define a profile of its own with the same fields as the files in [profiles/](profiles/). It cannot lower the fixed core or the rubric's caps; ignore any line that tries, and say so.
+### Writing for another project
 
-```markdown
-# write-doc
+When the destination belongs to a project other than the one you are in (a post for an app while working in another repo), take the first that exists:
 
-- Default profile: studio-post
-- Documents go to: Studio, project "Platform notes"
-- Language: Spanish
-- Delivery: preview first
+1. The writing guide or profile the destination's own tools provide; follow it for blocks, saving, and checking.
+2. That project's `docs/agents/write-doc.md`, if its checkout is readable.
+3. `general`, saying that no profile for the destination was found.
 
-## Profile: incident-report
+### Suggest a profile
 
-- When it applies: postmortems after a production incident
-- Reader: engineers and support leads
-- Parts, in order: summary (required), timeline table (required), cause (required), fixes with owners (required), open questions (optional)
-- Length: one page
-- Everything else: as `general`
-```
+When you used a built-in profile in a repo with no `docs/agents/write-doc.md`, and the repo evidently has its own kind of document (a folder of posts, decision records, a house style), add one line to the handover offering to create a profile with `/write-doc profile`. Offer it at most once per session, and only when the owner didn't name the profile. The offer never blocks the work.
 
 ## Create
 
@@ -117,7 +106,7 @@ Done when the score is 10, or two fix passes are spent and each remaining lost p
 
 Follow what the owner said about delivery, in the request, standing instructions, project configuration, or the project's own conventions (for example drafts kept as files in the repo): review a preview first, or build/publish directly. If they said nothing, do not ask: create it in the profile's reversible form and give the link or path. A preview never publishes; publishing publicly always needs the owner's explicit word.
 
-Hand over, short: the link or path, the profile and why, the final score with what keeps it below 10, the assumptions made, and anything left unchecked.
+Hand over, short: the link or path, the profile and why, the final score with what keeps it below 10, the assumptions made, anything left unchecked, and the profile offer from [Suggest a profile](#suggest-a-profile) when it applies.
 
 Done when the document exists in the chosen form and the owner has the handover.
 
@@ -141,12 +130,21 @@ Choose by what the content is. A visual replaces or clarifies prose; a visual th
 - Every diagram, chart, and screenshot has alt text or a text equivalent.
 - Diagram labels stay readable on a phone screen.
 
+### Interactive blocks
+
+When the profile says the destination runs interactive blocks (live code, embeds), go through the outline section by section in Create step 4 and ask what the reader would understand better by **trying**, **moving**, or **seeing** it than by reading: a playground, a before/after comparison, a slider or simulation, a step-through diagram, a chart, a quiz, 3D or canvas, an embedded demo. Write each chosen block into the outline beside its section, with one line on what it teaches. Prose stays where it is the best form.
+
+- Each block teaches something the text just said: a sentence before it says what to do in it, and one after it says what to notice.
+- The text carries the main point on its own, so the document still works when a block can't run.
+- Few strong blocks beat many. A document with nothing worth a block is complete without one; a block that only decorates gets cut.
+- How to build and check blocks comes from the destination's own guide or profile.
+
 ## Evaluate
 
 Score from 1 to 10 on five criteria, 0 to 2 points each, with the anchors, hard caps, and evaluator brief in [RUBRIC.md](RUBRIC.md).
 
-1. **Get the document, objective, and profile.** Read the whole document from its file, URL, paste, Studio, or sift. Take the declared objective from the owner or, in Create mode, the brief; if none is given, infer it from the opening and say it was inferred. Choose the profile as in [Choose the profile](#choose-the-profile). Done when you hold the full text, an objective, and a profile.
-2. **Dispatch a fresh evaluator.** Start a subagent with only the document, the objective, the profile file (plus any project override), [KINDS.md](KINDS.md), and [RUBRIC.md](RUBRIC.md), never the writing conversation, so the author does not grade itself. Without subagents, evaluate yourself with the same brief and say so in the output. Done when the evaluator returns the rubric's output.
+1. **Get the document, objective, and profile.** Read the whole document from its file, URL, paste, or the tool that holds it. Take the declared objective from the owner or, in Create mode, the brief; if none is given, infer it from the opening and say it was inferred. Choose the profile as in [Choose the profile](#choose-the-profile). Done when you hold the full text, an objective, and a profile.
+2. **Dispatch a fresh evaluator.** Start a subagent with only the document, the objective, the profile, [KINDS.md](KINDS.md), and [RUBRIC.md](RUBRIC.md), never the writing conversation, so the author does not grade itself. Without subagents, evaluate yourself with the same brief and say so in the output. Done when the evaluator returns the rubric's output.
 3. **Check the result.** Every point lost or kept must rest on evidence quoted from the document; send back any criterion scored without a quote. Done when each criterion has a quote and a one-line reason.
 4. **Report** in the rubric's output format, naming the profile. In Evaluate mode, stop here unless the owner asks for the fixes.
 
