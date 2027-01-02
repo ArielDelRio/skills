@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.0
+
+Fixes from a `setup-repo check` run on a repo set up with 0.10.0:
+
+- `testing` standard: three to five journeys hold when component tests cover each screen; without that level, the main path of each screen is a journey too.
+- Verification section of the block: a script that fixes what a check reports goes in parentheses on that check, and a repo with a `Dockerfile` gets a bullet that builds the image when it or the dependencies change.
+- `modules` standard: the Layers table has a row for routes or pages in the layout the framework requires.
+- `documentation` and `software-design-philosophy` templates are written as a Markdown formatter leaves them (`·` without spaces, `_italic_`), so a re-run shows no formatting diff.
+
 ## 0.11.0
 
 - Renamed from `setup-ariel-skills` to `setup-repo`, following the repo's verb-object naming. Markers and stamps now say `setup-repo`; a run on a repo with the legacy `setup-ariel-skills` markers or stamps rewrites them. Invoke it as `/setup-repo` (Claude Code) or `$setup-repo` (Codex).

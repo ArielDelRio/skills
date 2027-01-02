@@ -3,7 +3,7 @@ name: setup-repo
 description: "Prepare this repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Safe to re-run to update; `check` only reports how the repo differs."
 disable-model-invocation: true
 metadata:
-  version: "0.11.0"
+  version: "0.12.0"
 ---
 
 # Setup repo

@@ -4,7 +4,7 @@
 
 ## Scope and authority
 
-Apply this standard when designing or modifying functions, classes, module interfaces, error handling, or design comments, and when reviewing or refactoring code for complexity. It operationalizes the central practices of John Ousterhout's *A Philosophy of Software Design*, second edition. It is a project standard, not a reproduction or exhaustive chapter-by-chapter summary of the book.
+Apply this standard when designing or modifying functions, classes, module interfaces, error handling, or design comments, and when reviewing or refactoring code for complexity. It operationalizes the central practices of John Ousterhout's _A Philosophy of Software Design_, second edition. It is a project standard, not a reproduction or exhaustive chapter-by-chapter summary of the book.
 
 The goal is to reduce the knowledge needed to understand, use, and change the system. Correct behavior is necessary; a change must also avoid unnecessary complexity. Apply improvements within the task's scope and preserve existing contracts. Existing code is not evidence that these conventions have already been implemented.
 
