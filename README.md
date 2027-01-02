@@ -31,7 +31,7 @@ In the repo, run `/setup-repo` (Claude Code) or `$setup-repo` (Codex). It:
 5. Sets up [Matt Pocock's workflow](./skills/engineering/setup-repo/MATT-WORKFLOW.md) (grill, implement, code-review, pr, retro): offers to install his skills, runs his setup here, and writes its block into `AGENTS.md`.
 6. Verifies links, installed skills, the repo's check commands, and that each workflow step is ready.
 
-Re-running it is safe: it only changes its own managed block, shows diffs for edited standards, and never updates third-party skills on its own. See [RECOMMENDATIONS.md](./skills/engineering/setup-repo/RECOMMENDATIONS.md) for what each recommendation installs.
+Re-running it is safe: it only changes its own managed block, shows diffs for edited standards, and never updates third-party skills on its own. Run `/setup-repo check` to only report how the repo differs, with nothing written. See [RECOMMENDATIONS.md](./skills/engineering/setup-repo/RECOMMENDATIONS.md) for what each recommendation installs.
 
 ## Skills
 
@@ -39,7 +39,7 @@ Re-running it is safe: it only changes its own managed block, shows diffs for ed
 
 User-invoked:
 
-- **[setup-repo](./skills/engineering/setup-repo/SKILL.md)**: Prepare this repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Safe to re-run to update.
+- **[setup-repo](./skills/engineering/setup-repo/SKILL.md)**: Prepare this repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Safe to re-run to update; `check` only reports how the repo differs.
 
 Model-invoked:
 
