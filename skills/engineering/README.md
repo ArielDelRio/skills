@@ -4,7 +4,7 @@ Skills for daily code work.
 
 ## User-invoked
 
-- **[setup-repo](./setup-repo/SKILL.md)**: Prepare a repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Run once per repo; re-run to update.
+- **[setup-repo](./setup-repo/SKILL.md)**: Prepare a repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Run once per repo; re-run to update, or run `check` to only report how the repo differs.
 
 ## Model-invoked
 

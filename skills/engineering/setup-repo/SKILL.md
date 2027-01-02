@@ -1,6 +1,6 @@
 ---
 name: setup-repo
-description: "Prepare this repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Safe to re-run to update."
+description: "Prepare this repo with my engineering standards, agent instructions, and the third-party skills that fit its stack. Safe to re-run to update; `check` only reports how the repo differs."
 disable-model-invocation: true
 metadata:
   version: "0.11.0"
@@ -18,6 +18,10 @@ Prepare the current repository so any agent (Claude Code, Codex) works in it wit
 This is a prompt-driven skill. Explore, present what you found, confirm with the user, then write. Every write is a **merge** into what exists: local edits survive, conflicts are shown to the user, and a second run on an unchanged repo writes nothing.
 
 The setup version is `metadata.version` above. It is stamped into every file this skill manages, so a later run can tell what an earlier one installed. Before 0.11.0 this skill was named `setup-ariel-skills`, and its markers and stamps carry that name.
+
+## Check mode
+
+When invoked with `check`, follow [CHECK.md](./CHECK.md) instead of the process below: it reports how the repo differs and writes nothing.
 
 ## Process
 
