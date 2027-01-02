@@ -3,7 +3,7 @@
 ## 0.11.0
 
 - Renamed from `setup-ariel-skills` to `setup-repo`, following the repo's verb-object naming. Markers and stamps now say `setup-repo`; a run on a repo with the legacy `setup-ariel-skills` markers or stamps rewrites them. Invoke it as `/setup-repo` (Claude Code) or `$setup-repo` (Codex).
-- Step 0 consolidates and audits the agent files itself, with the audit rules in `AUDIT.md`, and the `curate-agents-md` skill is removed: only this skill ran it, and it had to know this skill's managed blocks. The import-only `CLAUDE.md` exception for Claude Code before v2.1.281 is dropped.
+- Step 0 consolidates and audits the agent files itself, with the audit rules in `AUDIT.md`. The import-only `CLAUDE.md` exception for Claude Code before v2.1.281 is dropped.
 - Fixes from an end-to-end evaluation on three repos (a new one, an upgrade from 0.7.1, and local edits with a re-run):
   - Local edits inside the managed block are shown in the draft to keep or drop, instead of being replaced by the template.
   - Equivalent sections outside the block are adopted with or without markers, and a missing `AGENTS.md` is created.
@@ -20,7 +20,7 @@
 
 ## 0.10.1
 
-- Step 0: `curate-agents-md` now deletes `CLAUDE.md` instead of reducing it to `@AGENTS.md`, since Claude Code reads `AGENTS.md` natively and a `CLAUDE.md` shadows it.
+- Step 0 now deletes `CLAUDE.md` instead of reducing it to `@AGENTS.md`, since Claude Code reads `AGENTS.md` natively and a `CLAUDE.md` shadows it.
 
 ## 0.10.0
 
@@ -58,11 +58,11 @@ Fixes from the second end-to-end run (Home Hub, 0.6.0 to 0.7.0):
 Fixes from the first end-to-end run (Home Hub, 0.5.0 to 0.6.0):
 
 - The draft must show new files in full and changes as diffs; a summary is not a draft.
-- Sections are asked one at a time, and `curate-agents-md` approvals finish before exploration instead of being batched with setup questions.
+- Sections are asked one at a time, and step 0 approvals finish before exploration instead of being batched with setup questions.
 - Every standard gets an **Adoption in this repo** section, not only architecture standards.
 - Ask before installing dependencies needed by verification commands.
 - The Language section records intentional exceptions (such as a user-facing README in another language).
-- `curate-agents-md`: guidance on maintaining the instruction file is not a no-op, and pointers to non-obvious files are navigation, not a cache.
+- Step 0: guidance on maintaining the instruction file is not a no-op, and pointers to non-obvious files are navigation, not a cache.
 
 ## 0.6.0
 
@@ -74,7 +74,7 @@ Fixes from the first end-to-end run (Home Hub, 0.5.0 to 0.6.0):
 
 ## 0.5.0
 
-- Adopt equivalent unmarked sections in `AGENTS.md` (language, standards, verification, testing) into the managed block instead of appending a duplicate. `curate-agents-md` reports such sections when run on its own.
+- Adopt equivalent unmarked sections in `AGENTS.md` (language, standards, verification, testing) into the managed block instead of appending a duplicate.
 
 ## 0.4.0
 
@@ -91,8 +91,8 @@ Fixes from the first end-to-end run (Home Hub, 0.5.0 to 0.6.0):
 
 ## 0.2.0
 
-- New step 0: run `curate-agents-md` first, so `AGENTS.md` is the single instruction file and `CLAUDE.md` only imports it. The managed block always goes into `AGENTS.md`.
-- Recommend running `setup-matt-pocock-skills` before this skill, and re-running `curate-agents-md` if it ran after.
+- New step 0: consolidate the agent files first, so `AGENTS.md` is the single instruction file and `CLAUDE.md` only imports it. The managed block always goes into `AGENTS.md`.
+- Recommend running `setup-matt-pocock-skills` before this skill, and re-running step 0 if it ran after.
 - Skip profile skills that already reach the agent from a user-level install or plugin, to avoid duplicates.
 - `core` adds `writing-for-agents` from `mattpocock/skills`.
 
