@@ -1,0 +1,3 @@
+interface:
+  display_name: "Write Doc"
+  short_description: "Write or score a post or document against one standard"

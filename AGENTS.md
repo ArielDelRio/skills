@@ -10,6 +10,8 @@ Skills live in bucket folders under `skills/`:
 - `in-progress/`: experimental, not promoted in the README
 - `deprecated/`: no longer used
 
+Name a skill verb-object in kebab-case (`setup-pwa`, `curate-agents-md`, `write-doc`).
+
 Each skill folder holds a `SKILL.md` and an `agents/openai.yaml` (Codex UI metadata). Every skill in `engineering/` is listed in the top-level `README.md` and in its bucket `README.md`, with the name linked to its `SKILL.md`, grouped into **User-invoked** and **Model-invoked**.
 
 ## Invocation
